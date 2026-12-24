@@ -364,6 +364,8 @@ body.opened .hero-wrap .rise{opacity:1; transform:none;}
   pointer-events:none;
   overflow:visible;
 }
+/* Ganeshji line art inside the monogram circle */
+.hero-wrap .hero-ganesh{display:block;width:94%;height:auto;overflow:visible}
 
 /* ---------- typography : eyebrow, separators, names ---------- */
 .hero-wrap .hero-eyebrow{
@@ -1482,16 +1484,50 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
 
       <div class="hero-arch__content">
         <!-- circular monogram: burgundy script Aa + gold leaf sprig -->
-        <div class="mono-circle hero-monogram rise" style="--d:.15s" aria-hidden="true">
-          <svg class="hero-monogram__sprig" viewBox="-3 -3 36 52" focusable="false">
-            <path d="M9 44C11 30 14 15 23 4" fill="none" stroke="#b98a3e" stroke-width="2"/>
-            <ellipse cx="7" cy="34" rx="8" ry="3.2" fill="#c9973f" transform="rotate(-38 7 34)"/>
-            <ellipse cx="21" cy="29" rx="8" ry="3.2" fill="#c9973f" transform="rotate(38 21 29)"/>
-            <ellipse cx="10" cy="21" rx="7.4" ry="3" fill="#b98a3e" transform="rotate(-38 10 21)"/>
-            <ellipse cx="21" cy="16" rx="7.4" ry="3" fill="#b98a3e" transform="rotate(38 21 16)"/>
-            <ellipse cx="17" cy="8" rx="6.6" ry="2.8" fill="#d3ab63" transform="rotate(24 17 8)"/>
+        <div class="mono-circle hero-monogram rise" style="--d:.15s" role="img" aria-label="Lord Ganesh line art">
+          <!-- Ganeshji line art (replaces the Mp monogram) -->
+          <svg class="hero-ganesh" viewBox="0 0 200 204" focusable="false" aria-hidden="true">
+            <g fill="none" stroke="#7c1230" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <!-- crown -->
+              <path d="M80 54 L84 28 L96 44 L100 22 L104 44 L116 28 L120 54 Q100 63 80 54 Z" stroke="#b98a3e"/>
+              <path d="M100 18 L100 26" stroke="#b98a3e"/>
+              <circle cx="100" cy="14" r="4" fill="#c9973f" stroke="none"/>
+              <circle cx="100" cy="48" r="3.4" fill="#c9973f" stroke="none"/>
+              <!-- head sides -->
+              <path d="M81 58 C68 66 60 79 59 94"/>
+              <path d="M119 58 C132 66 140 79 141 94"/>
+              <!-- ears -->
+              <path d="M58 78 C38 84 30 108 40 128 C47 142 64 146 74 136 C82 128 82 112 76 102"/>
+              <path d="M50 93 C43 104 45 120 54 128 C60 132 67 129 69 122" stroke-width="2.6"/>
+              <path d="M142 78 C162 84 170 108 160 128 C153 142 136 146 126 136 C118 128 118 112 124 102"/>
+              <path d="M150 93 C157 104 155 120 146 128 C140 132 133 129 131 122" stroke-width="2.6"/>
+              <!-- brows + serene closed eyes + tilak -->
+              <path d="M74 79 Q86 71 97 78" stroke-width="2.8"/>
+              <path d="M103 78 Q114 71 126 79" stroke-width="2.8"/>
+              <path d="M77 89 Q86 81 95 88" stroke-width="2.8"/>
+              <path d="M105 88 Q114 81 123 89" stroke-width="2.8"/>
+              <path d="M100 63 L100 76" stroke-width="2.8"/>
+              <circle cx="100" cy="81" r="2.2" fill="#7c1230" stroke="none"/>
+              <!-- cheeks / jaw -->
+              <path d="M77 104 C77 124 86 139 100 141 C114 139 123 124 123 103"/>
+              <!-- trunk curling to a modak -->
+              <path d="M100 96 C98 116 92 130 80 138 C68 146 54 142 52 130 C50 120 58 112 66 116 C72 119 73 127 68 131"/>
+              <path d="M107 99 C106 117 101 131 91 139" stroke-width="2.6"/>
+              <!-- tusk -->
+              <path d="M115 111 C121 121 121 131 115 139 C112 130 112 120 115 111 Z"/>
+              <!-- modak in bowl -->
+              <path d="M60 106 C66 114 66 121 60 125 C54 121 54 114 60 106 Z" fill="#fff3df"/>
+              <path d="M47 127 Q60 137 73 127 L70 139 Q60 145 50 139 Z"/>
+              <!-- shoulders + necklace -->
+              <path d="M53 141 C49 158 61 169 81 173 L119 173 C139 169 151 158 147 141"/>
+              <path d="M83 151 Q100 163 117 151" stroke="#b98a3e" stroke-width="2.8"/>
+              <circle cx="100" cy="159" r="3" fill="#c9973f" stroke="none"/>
+              <!-- lotus base -->
+              <path d="M38 178 Q58 164 78 176 Q92 184 100 176 Q108 184 122 176 Q142 164 162 178"/>
+              <path d="M84 180 Q100 191 116 180" stroke-width="2.8"/>
+              <path d="M48 188 Q100 200 152 188" stroke-width="2.8"/>
+            </g>
           </svg>
-          <span class="hero-monogram__aa"><span class="hero-monogram__cap">M</span><span class="hero-monogram__low">p</span></span>
         </div>
 
         <p class="eyebrow hero-eyebrow rise" style="--d:.3s">TOGETHER WITH THEIR FAMILIES</p>
