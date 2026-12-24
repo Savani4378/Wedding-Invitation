@@ -319,9 +319,11 @@ body.opened .hero-wrap .rise{opacity:1; transform:none;}
 /* top corners: small clusters */
 .hero-wrap .hero-corner--tl{top:-13px; left:-13px; width:clamp(78px, 23vw, 98px);}
 .hero-wrap .hero-corner--tr{top:-13px; right:-13px; width:clamp(78px, 23vw, 98px); animation-delay:.9s;}
-/* bottom corners: larger flowering sprigs */
-.hero-wrap .hero-corner--bl{bottom:-15px; left:-14px; width:clamp(104px, 30vw, 132px); animation-delay:1.4s; animation-duration:8s;}
-.hero-wrap .hero-corner--br{bottom:-15px; right:-14px; width:clamp(104px, 30vw, 132px); animation-delay:2.1s; animation-duration:8s;}
+/* bottom corners: flowering sprigs — smaller, pushed outward, and tucked
+   BEHIND the parents text (z-index below .hero-parents) so they frame the
+   panel without ever covering the names/invitation line */
+.hero-wrap .hero-corner--bl{bottom:-20px; left:-20px; width:clamp(88px, 25vw, 112px); z-index:1; animation-delay:1.4s; animation-duration:8s;}
+.hero-wrap .hero-corner--br{bottom:-20px; right:-20px; width:clamp(88px, 25vw, 112px); z-index:1; animation-delay:2.1s; animation-duration:8s;}
 
 /* ---------- monogram : ivory circle, gold ring, burgundy script Aa ---------- */
 .hero-wrap .hero-monogram{
@@ -427,7 +429,7 @@ body.opened .hero-wrap .rise{opacity:1; transform:none;}
   position:relative;
   z-index:2;
   margin-top:16px;
-  padding:2px 20px 0;
+  padding:2px 26px 32px;
   text-align:center;
 }
 .hero-wrap .hero-divider{
