@@ -1,0 +1,355 @@
+/* ============================================================
+   ENHANCE — Aarav Weds Ananya  (snippets, coordinator integrates)
+   ------------------------------------------------------------
+   HOW TO INTEGRATE
+   Paste this block into the single-file invite's <style> AFTER
+   the existing rules it touches (notably .reception-card .pill),
+   or as a second <style> immediately after the first one.
+   Markup for every class below lives in enhance-markup.html
+   (fragments 1–5, comments there say exactly where each goes).
+
+   Coordinator-owned, deliberately NOT set here:
+     .invite{z-index:1} — the 430px column must sit above the
+     fixed .bg-decor (z-index:0). Add it wherever .invite is
+     styled; .invite is already position:relative.
+     :root design tokens (section H) — no variable overrides
+     in this file at all; palette hexes are written out directly:
+       burgundy #800F35 · champagne gold #C9A45C · blush #F5C6D2
+       ivory #FFF9F5 · soft rose #DFA6B5
+
+   New classes only, except three harmless touches on existing
+   hooks (each flagged at its section):
+     .carousel{position:relative}          (already relative)
+     .hero-parents{position:relative}      (already relative)
+     .reception-actions .pill{margin-top:0} (overrides the
+       existing 17px pill margin when wrapped — section C)
+
+   JS contract (coordinator / enhance.js):
+     .bg-decor__inner may be parallaxed via transform, so the
+     drift animations in section A target the SVG <g> band
+     children ONLY — never .bg-decor__inner itself.
+     .car-arrow[data-dir="-1"|"1"] inside each .carousel.
+     #addReceptionBtn click handler (section C).
+     button.is-loading + .spinner, input.field-error, .shake
+     toggled by the RSVP submit/validate logic (section D).
+   ============================================================ */
+
+
+/* ============================================================
+   A. DESKTOP BACKGROUND DECOR
+   Fixed full-viewport layer behind the invite column.
+   Markup: fragment 1 (before <main class="invite">).
+   Hidden on phone widths, where the invite fills the screen.
+   ============================================================ */
+.bg-decor{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.bg-decor__inner{
+  position:absolute;
+  inset:0;
+  will-change:transform; /* enhance.js may parallax this div;
+                            CSS animations never touch it (see B-note) */
+}
+.bg-decor svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+/* Slow sideways drift of the two silk bands. Animated on the
+   SVG <g> children (fragment 1: .bg-decor__band--a / --b) so it
+   composes with any JS parallax transform on .bg-decor__inner. */
+.bg-decor__band{transform-box:fill-box;}
+.bg-decor__band--a{animation:bg-silk-drift 15s ease-in-out infinite alternate;}
+.bg-decor__band--b{animation:bg-silk-drift-rev 18s ease-in-out infinite alternate;}
+@keyframes bg-silk-drift{
+  from{transform:translateX(0);}
+  to{transform:translateX(28px);}
+}
+@keyframes bg-silk-drift-rev{
+  from{transform:translateX(0);}
+  to{transform:translateX(-22px);}
+}
+@media (max-width:560px){
+  .bg-decor{display:none;}
+}
+
+
+/* ============================================================
+   B. CAROUSEL ARROWS
+   Prev/Next round buttons overlaid on each .carousel.
+   Markup: fragment 2 (one pair inside each .carousel,
+   immediately before its .track).
+   ============================================================ */
+.carousel{position:relative;} /* already relative in index; harmless duplicate */
+.car-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:5;
+  width:40px;
+  height:40px;
+  padding:0;
+  border-radius:50%;
+  background:rgba(255,255,255,.94);
+  border:1px solid #eed2db;
+  color:#800F35;
+  box-shadow:0 8px 20px rgba(124,18,48,.18);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  font:inherit;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease,color .25s ease;
+}
+.car-arrow svg{
+  display:block;
+  width:18px;
+  height:18px;
+  flex:none;
+}
+.car-arrow[data-dir="-1"]{left:2px;}
+.car-arrow[data-dir="1"]{right:2px;}
+.car-arrow:hover{
+  /* keep the -50% Y offset, then scale */
+  transform:translateY(-50%) scale(1.08);
+  border-color:#C9A45C;
+  background:#FFF9F5;
+  box-shadow:0 10px 24px rgba(124,18,48,.24);
+}
+.car-arrow:active{
+  transform:translateY(-50%) scale(.96);
+}
+.car-arrow:focus-visible{
+  outline:2px solid #C9A45C;
+  outline-offset:2px;
+}
+@media (max-width:380px){
+  .car-arrow{width:34px;height:34px;}
+  .car-arrow svg{width:15px;height:15px;}
+}
+
+
+/* ============================================================
+   C. RECEPTION EXTRAS — "Add Reception to Calendar"
+   Markup: fragment 3 (button inside .reception-card, after
+   the dress-code pill).
+   Coordinator option: wrap the existing pill + this button in
+   <div class="reception-actions">…</div>. The pill rule below
+   cancels the existing .reception-card .pill margin-top:17px
+   (specificity 0,3,0 beats 0,2,0, and this block loads after).
+   ============================================================ */
+.reception-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  margin-top:18px;
+}
+.reception-card .reception-actions .pill{
+  margin-top:0; /* overrides .reception-card .pill{margin-top:17px} */
+}
+.reception-card .btn-reception{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:transparent;
+  border:1px solid #C9A45C;
+  color:#FFF9F5; /* cream / ivory text on burgundy */
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  line-height:1;
+  padding:11px 22px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .25s ease,transform .25s ease,border-color .25s ease,color .25s ease;
+}
+.reception-card .btn-reception svg{
+  width:13px;
+  height:13px;
+  flex:none;
+}
+.reception-card .btn-reception:hover{
+  background:rgba(201,164,92,.10); /* champagne gold @ 10% */
+  transform:translateY(-1px);
+}
+.reception-card .btn-reception:active{
+  transform:translateY(0);
+}
+.reception-card .btn-reception:focus-visible{
+  outline:2px solid #C9A45C;
+  outline-offset:3px;
+}
+
+
+/* ============================================================
+   D. RSVP LOADING + FIELD ERROR STATES
+   JS contract: add .is-loading to the submit button and put
+   <span class="spinner" aria-hidden="true"></span> inside it
+   while sending (the .btn flex row already aligns/gaps it);
+   add .field-error to an invalid control and .shake to the
+   field wrapper (or the control) to flag it. Remove on fix.
+   ============================================================ */
+button.is-loading{
+  opacity:.75;
+  pointer-events:none;
+}
+.spinner{
+  width:14px;
+  height:14px;
+  border:2px solid rgba(255,255,255,.35);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:inline-block;
+}
+.btn .spinner{flex:none;}
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+.field input.field-error{
+  border-color:#c2183f !important;
+  box-shadow:0 0 0 3px rgba(194,24,63,.12);
+}
+/* same treatment if JS flags a select/textarea instead */
+.field select.field-error,
+.field textarea.field-error{
+  border-color:#c2183f !important;
+  box-shadow:0 0 0 3px rgba(194,24,63,.12);
+}
+.shake{animation:shake .35s;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-5px);}
+  40%{transform:translateX(5px);}
+  60%{transform:translateX(-4px);}
+  80%{transform:translateX(3px);}
+}
+
+
+/* ============================================================
+   E. STORY CARD IMAGE HOVER
+   Markup unchanged. The zoom is on the <img> ONLY:
+   .story-card img is absolutely positioned inset:0 inside the
+   overflow:hidden arch card, and the card's own .active scale
+   (on the <article>) is untouched — no transform conflict.
+   ============================================================ */
+.story-card img{
+  transition:transform .8s cubic-bezier(.2,.8,.25,1);
+  will-change:transform;
+}
+.story-card:hover img{
+  transform:scale(1.06);
+}
+
+
+/* ============================================================
+   F. FOOTER FLORALS
+   Markup: fragment 4 (inside <footer>, above .hash or below
+   .close-line — coordinator picks one spot).
+   ============================================================ */
+.footer-flourish{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:18px auto 0;
+}
+.footer-flourish .fl-line{
+  width:56px;
+  height:1px;
+  flex:none;
+  background:linear-gradient(90deg,transparent,#C9A45C);
+}
+.footer-flourish .fl-line--r{
+  background:linear-gradient(90deg,#C9A45C,transparent);
+}
+.footer-flourish svg{
+  width:22px;
+  height:22px;
+  flex:none;
+  overflow:visible;
+  animation:footer-blossom-float 3.8s ease-in-out infinite alternate;
+}
+@keyframes footer-blossom-float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-3px);}
+}
+
+
+/* ============================================================
+   G. PARENTS SIDE ORNAMENTS
+   Markup: fragment 5 (left ornament = first child of
+   .hero-parents, right ornament = last child).
+   The right-hand SVG is mirrored by the scaleX(-1) below —
+   identical drawing, only the class differs.
+   ============================================================ */
+.hero-parents{position:relative;} /* already relative in hero CSS; harmless duplicate */
+.parents-ornament{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  display:block;
+  width:26px;
+  height:96px;
+  opacity:.85;
+  pointer-events:none;
+}
+.parents-ornament.left{left:2px;}
+.parents-ornament.right{
+  right:2px;
+  transform:translateY(-50%) scaleX(-1);
+}
+@media (max-width:380px){
+  .parents-ornament{display:none;}
+}
+
+
+/* ============================================================
+   H. DESIGN TOKENS — intentionally empty.
+   No :root overrides here: the coordinator owns the variables.
+   Every colour above is a literal palette hex:
+   burgundy #800F35 · champagne gold #C9A45C · blush #F5C6D2 ·
+   ivory #FFF9F5 · soft rose #DFA6B5 (plus the two specified
+   literals: #eed2db arrow border, #c2183f field-error red).
+   ============================================================ */
+
+
+/* ============================================================
+   I. REDUCED MOTION — disable this file's new animations.
+   (The index already has a global reduce block; this one is
+   scoped to the enhance animations so they also die cleanly
+   if pasted without it. Hover transforms are neutralised,
+   keeping the arrows' translateY(-50%) centring intact.)
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  .bg-decor__band--a,
+  .bg-decor__band--b,
+  .footer-flourish svg,
+  .spinner,
+  .shake{
+    animation:none !important;
+  }
+  .car-arrow,
+  .reception-card .btn-reception,
+  .story-card img{
+    transition:none !important;
+  }
+  .car-arrow:hover,
+  .car-arrow:active{
+    transform:translateY(-50%);
+  }
+  .reception-card .btn-reception:hover,
+  .reception-card .btn-reception:active{
+    transform:none;
+  }
+  .story-card:hover img{
+    transform:none;
+  }
+}

@@ -1,0 +1,213 @@
+<!--
+  ============================================================
+  ENHANCE MARKUP — Aarav Weds Ananya (insertable fragments only)
+  This file is NOT a standalone page: no doctype, html or body.
+  Coordinator: paste each numbered fragment at the spot its
+  comment specifies, and paste enhance.css after the existing
+  styles in index.html. Nothing here edits index.html itself.
+
+  Dependencies / new hooks introduced by these fragments:
+    . Requires the hero blossom defs to exist somewhere in the
+      final document (id blossomHero, 5 petal flower with its
+      origin at the flower centre). Fragments 1 and 4 reference
+      it with use elements. Fragment 1 sits before the main
+      element while the def lives inside it further down the
+      document; browsers resolve such forward references, but
+      if the coordinator ever moves the defs, keep exactly one
+      blossomHero definition in the page.
+    . New ids: bgSilkGrad (fragment 1 gradient) and
+      addReceptionBtn (fragment 3 button JS hook). No others.
+    . enhance.js hooks: .car-arrow[data-dir] inside each
+      .carousel (fragment 2), #addReceptionBtn (fragment 3),
+      optional parallax transform on .bg-decor__inner (frag 1).
+    . All decorative divs and svgs below are aria-hidden with
+      focusable="false"; the only interactive additions are
+      real button type="button" elements (fragments 2 and 3).
+  ============================================================
+-->
+
+
+<!-- ============================================================
+     INTEGRATION 1 of 5 : DESKTOP BACKGROUND DECOR (.bg-decor)
+     WHERE: insert immediately before the opening tag of
+       main.invite (before <main class="invite"> in index.html).
+     Coordinator notes:
+       . Set .invite{z-index:1} in the stylesheet so the column
+         sits above this fixed z-index:0 layer (see enhance.css
+         header). The layer hides itself at 560px and below.
+       . enhance.js may parallax .bg-decor__inner via transform;
+         do not animate that div in CSS. The slow drift in
+         enhance.css section A animates the two SVG g bands
+         (.bg-decor__band--a and .bg-decor__band--b) instead.
+       . Branches reuse the cover pattern: a stem path with
+         scaled blossomHero uses placed along it (translate to
+         the flower centre, then scale and rotate).
+     ============================================================ -->
+<div class="bg-decor" aria-hidden="true">
+  <div class="bg-decor__inner">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
+      <defs>
+        <linearGradient id="bgSilkGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".50"/>
+          <stop offset=".52" stop-color="#ffffff" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity=".42"/>
+        </linearGradient>
+      </defs>
+
+      <!-- silk band A : top sweep, gold lower edge -->
+      <g class="bg-decor__band bg-decor__band--a">
+        <path d="M-40 90C260 30 520 190 820 150C1060 118 1260 180 1480 120L1480 300C1240 365 1030 275 800 320C500 378 240 235 -40 285Z" fill="url(#bgSilkGrad)"/>
+        <path d="M-40 285C240 235 500 378 800 320C1030 275 1240 365 1480 300" fill="none" stroke="#C9A45C" stroke-width="2" opacity=".55"/>
+        <path d="M-40 90C260 30 520 190 820 150C1060 118 1260 180 1480 120" fill="none" stroke="#ffffff" stroke-width="2" opacity=".5"/>
+      </g>
+
+      <!-- silk band B : lower sweep, gold lower edge -->
+      <g class="bg-decor__band bg-decor__band--b">
+        <path d="M-40 620C240 540 470 700 780 630C1040 572 1240 660 1480 585L1480 760C1220 835 1010 725 760 785C450 858 220 715 -40 795Z" fill="url(#bgSilkGrad)"/>
+        <path d="M-40 795C220 715 450 858 760 785C1010 725 1220 835 1480 760" fill="none" stroke="#C9A45C" stroke-width="2" opacity=".5"/>
+        <path d="M-40 620C240 540 470 700 780 630C1040 572 1240 660 1480 585" fill="none" stroke="#ffffff" stroke-width="2" opacity=".45"/>
+      </g>
+
+      <!-- blossom branch : top left corner -->
+      <g class="bg-decor__branch bg-decor__branch--tl">
+        <path d="M-12 24C90 58 210 74 330 52" fill="none" stroke="#800F35" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+        <path d="M70 44C110 78 165 92 222 82" fill="none" stroke="#800F35" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M150 58C185 88 235 100 282 90" fill="none" stroke="#800F35" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 32C48 70 52 108 46 146" fill="none" stroke="#800F35" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+        <use href="#blossomHero" transform="translate(48 34) scale(1.9) rotate(-12)"/>
+        <use href="#blossomHero" transform="translate(128 52) scale(1.35) rotate(18)"/>
+        <use href="#blossomHero" transform="translate(212 58) scale(2.1) rotate(6)"/>
+        <use href="#blossomHero" transform="translate(308 50) scale(1.5) rotate(-16)"/>
+        <use href="#blossomHero" transform="translate(150 88) scale(1.05) rotate(28)"/>
+        <use href="#blossomHero" transform="translate(232 94) scale(1.15) rotate(-24)"/>
+        <use href="#blossomHero" transform="translate(52 112) scale(1.3) rotate(10)"/>
+        <use href="#blossomHero" transform="translate(48 152) scale(.95) rotate(-18)"/>
+        <circle cx="96" cy="76" r="9" fill="#F5C6D2" opacity=".8"/>
+        <circle cx="262" cy="112" r="7" fill="#DFA6B5" opacity=".8"/>
+      </g>
+
+      <!-- blossom branch : bottom right corner (bleeds off edge) -->
+      <g class="bg-decor__branch bg-decor__branch--br">
+        <path d="M1452 876C1350 842 1230 826 1110 848" fill="none" stroke="#800F35" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+        <path d="M1370 856C1330 822 1275 808 1218 818" fill="none" stroke="#800F35" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M1290 842C1255 812 1205 800 1158 810" fill="none" stroke="#800F35" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M1404 868C1392 830 1388 792 1394 754" fill="none" stroke="#800F35" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+        <use href="#blossomHero" transform="translate(1392 866) scale(1.9) rotate(10)"/>
+        <use href="#blossomHero" transform="translate(1312 848) scale(1.35) rotate(-14)"/>
+        <use href="#blossomHero" transform="translate(1228 842) scale(2.1) rotate(4)"/>
+        <use href="#blossomHero" transform="translate(1132 846) scale(1.5) rotate(-8)"/>
+        <use href="#blossomHero" transform="translate(1290 812) scale(1.05) rotate(22)"/>
+        <use href="#blossomHero" transform="translate(1208 806) scale(1.15) rotate(-20)"/>
+        <use href="#blossomHero" transform="translate(1388 788) scale(1.3) rotate(-12)"/>
+        <use href="#blossomHero" transform="translate(1392 748) scale(.95) rotate(16)"/>
+        <circle cx="1344" cy="824" r="9" fill="#F5C6D2" opacity=".8"/>
+        <circle cx="1178" cy="788" r="7" fill="#DFA6B5" opacity=".8"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     INTEGRATION 2 of 5 : CAROUSEL ARROWS (.car-arrow)
+     WHERE, two copies of the pair:
+       Copy 2A : inside the Wedding Festivities carousel
+         (div.carousel with data-start="0"), immediately
+         BEFORE its div.track opening tag.
+       Copy 2B : inside the Our Story carousel
+         (div.carousel with data-start="1"), immediately
+         BEFORE its div.track opening tag.
+     JS hook (coordinator / enhance.js): within the closest
+     .carousel, a click on [data-dir="-1"] steps the track to
+     the previous card and [data-dir="1"] to the next card.
+     Chevrons are inline SVG strokes (currentColor), not text.
+     ============================================================ -->
+
+<!-- Copy 2A : Wedding Festivities carousel, before .track -->
+<button type="button" class="car-arrow" data-dir="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="car-arrow" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<!-- Copy 2B : Our Story carousel, before .track -->
+<button type="button" class="car-arrow" data-dir="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="car-arrow" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+
+<!-- ============================================================
+     INTEGRATION 3 of 5 : RECEPTION CALENDAR BUTTON
+     WHERE: inside .reception-card, after the dress-code pill.
+     Preferred wrapping (coordinator): replace the existing
+       <div><span class="pill">Dress Code: Black Tie &amp; Sarees</span></div>
+     with a .reception-actions wrapper holding the pill and
+     this button:
+       <div class="reception-actions">
+         <span class="pill">Dress Code: Black Tie &amp; Sarees</span>
+         [button below]
+       </div>
+     enhance.css section C then removes the pill's top margin
+     and stacks pill + button with a 12px gap. If unwrapped is
+     preferred, simply place the button right after the pill
+     div instead.
+     JS hook: #addReceptionBtn click adds the reception
+     (Sat 13 Feb 2027, 8:00 pm, Sheesh Mahal) to the calendar.
+     ============================================================ -->
+<button class="btn-reception" id="addReceptionBtn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Add Reception to Calendar</button>
+
+
+<!-- ============================================================
+     INTEGRATION 4 of 5 : FOOTER FLOURISH (.footer-flourish)
+     WHERE: inside the footer element, EITHER above p.hash
+     (recommended, just after the mono-circle) OR below
+     p.close-line. Pick one spot only. Requires #blossomHero.
+     enhance.css section F floats the blossom gently; the
+     -28 -28 56 56 viewBox centres the flower (its origin).
+     ============================================================ -->
+<div class="footer-flourish" aria-hidden="true">
+  <span class="fl-line fl-line--l"></span>
+  <svg viewBox="-28 -28 56 56" width="22" height="22" focusable="false" aria-hidden="true"><use href="#blossomHero"/></svg>
+  <span class="fl-line fl-line--r"></span>
+</div>
+
+
+<!-- ============================================================
+     INTEGRATION 5 of 5 : PARENTS SIDE ORNAMENTS
+     WHERE: inside div.hero-parents — the .left ornament as
+     its FIRST child (before div.hero-divider) and the .right
+     ornament as its LAST child (after p.hero-pleasure).
+     .hero-parents is the positioning context (enhance.css
+     section G; already position:relative in the hero CSS).
+     The .right copy uses the identical drawing: CSS mirrors
+     it with scaleX(-1), so do not redraw it. Both ornaments
+     hide at 380px and below (enhance.css section G).
+     ============================================================ -->
+
+<!-- Left ornament : first child of .hero-parents -->
+<svg class="parents-ornament left" viewBox="0 0 26 96" focusable="false" aria-hidden="true">
+  <path d="M13 5C21 15 5 23 13 33C21 43 5 51 13 61C20 70 7 79 13 89" fill="none" stroke="#C9A45C" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M13 29C7 27 4 22 5 17" fill="none" stroke="#C9A45C" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M13 65C19 63 22 58 21 53" fill="none" stroke="#C9A45C" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M13 44l3 4-3 4-3-4z" fill="#C9A45C"/>
+  <ellipse cx="6" cy="14" rx="4.5" ry="1.8" fill="#C9A45C" transform="rotate(-35 6 14)"/>
+  <ellipse cx="20" cy="50" rx="4.5" ry="1.8" fill="#C9A45C" transform="rotate(35 20 50)"/>
+  <ellipse cx="7" cy="82" rx="4.5" ry="1.8" fill="#C9A45C" transform="rotate(-30 7 82)"/>
+  <circle cx="13" cy="5" r="2.4" fill="#C9A45C"/>
+  <circle cx="13" cy="91" r="2.4" fill="#C9A45C"/>
+  <circle cx="20" cy="24" r="1.6" fill="#DFA6B5"/>
+  <circle cx="5" cy="56" r="1.6" fill="#DFA6B5"/>
+</svg>
+
+<!-- Right ornament : last child of .hero-parents (mirrored by CSS) -->
+<svg class="parents-ornament right" viewBox="0 0 26 96" focusable="false" aria-hidden="true">
+  <path d="M13 5C21 15 5 23 13 33C21 43 5 51 13 61C20 70 7 79 13 89" fill="none" stroke="#C9A45C" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M13 29C7 27 4 22 5 17" fill="none" stroke="#C9A45C" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M13 65C19 63 22 58 21 53" fill="none" stroke="#C9A45C" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M13 44l3 4-3 4-3-4z" fill="#C9A45C"/>
+  <ellipse cx="6" cy="14" rx="4.5" ry="1.8" fill="#C9A45C" transform="rotate(-35 6 14)"/>
+  <ellipse cx="20" cy="50" rx="4.5" ry="1.8" fill="#C9A45C" transform="rotate(35 20 50)"/>
+  <ellipse cx="7" cy="82" rx="4.5" ry="1.8" fill="#C9A45C" transform="rotate(-30 7 82)"/>
+  <circle cx="13" cy="5" r="2.4" fill="#C9A45C"/>
+  <circle cx="13" cy="91" r="2.4" fill="#C9A45C"/>
+  <circle cx="20" cy="24" r="1.6" fill="#DFA6B5"/>
+  <circle cx="5" cy="56" r="1.6" fill="#DFA6B5"/>
+</svg>
+
+<!-- End of enhance-markup.html fragments. -->
