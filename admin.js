@@ -24,6 +24,7 @@
   try { password = sessionStorage.getItem('adminPass') || ''; } catch (e) { password = ''; }
   let offline = false;
   let dirty = false;
+  let appInitialized = false;
   let rsvpCache = [];
 
   /* ---------- tiny path helpers ---------- */
@@ -414,25 +415,32 @@
   function enterApp() {
     $('#loginView').hidden = true;
     $('#adminApp').hidden = false;
+    window.scrollTo(0, 0);
     initApp();
   }
   async function initApp() {
-    bindForm();
-    bindTabs();
+    /* bind listeners only once — re-login after logout must not stack them */
+    if (!appInitialized) {
+      bindForm();
+      bindTabs();
+      appInitialized = true;
+    }
     await loadContent();
     renderAll();
     setDirty(false);
-    setStorageStatus(offline ? '⚠ Offline mode — API unreachable' : $('#storageStatus').textContent);
     loadRsvps();
     reloadPreview();
+    window.scrollTo(0, 0);
   }
   function logout() {
     try { sessionStorage.removeItem('adminPass'); } catch (e) {}
     password = '';
     $('#adminApp').hidden = true;
     $('#loginView').hidden = false;
+    showLoginError('');
     const p = $('#passInput');
     if (p) p.value = '';
+    window.scrollTo(0, 0);
   }
 
   function bindChrome() {
@@ -484,6 +492,9 @@
       e.preventDefault();
       showLoginError('');
       password = $('#passInput').value || '';
+      const btn = $('#loginForm button[type="submit"]');
+      const btnOriginal = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
       try {
         const { status, body } = await api('/api/rsvps', { headers: authHeaders() });
         if (status === 200) {
@@ -499,6 +510,8 @@
         showLoginError('Unexpected response (' + status + ').');
       } catch (err) {
         showLoginError('Cannot reach the API. Deploy this site with its serverless functions (Vercel) and set DATABASE_URL + ADMIN_PASSWORD — or continue offline below.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = btnOriginal; }
       }
     });
     $('#offlineBtn').addEventListener('click', () => {

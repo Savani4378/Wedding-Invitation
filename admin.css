@@ -3,6 +3,8 @@
   --muted:#a37d8b; --line:#eed2db; --bg:#fdf3f5; --card:#fff; --danger:#b3261e;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+/* [hidden] must beat class display rules (.login-wrap:grid, .badge:inline-block) */
+[hidden]{display:none !important}
 body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
 h1,h2{font-family:'Cormorant Garamond',Georgia,serif}
 button{font:inherit}
