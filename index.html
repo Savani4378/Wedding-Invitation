@@ -112,7 +112,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.1;color
 .weds-row .weds{font-family:var(--script);font-size:31px;color:var(--gold);line-height:1.1;padding:0 2px}
 .book-date{margin-top:15px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;color:#8a4a63}
 .book-date .sep{color:var(--gold);margin:0 5px;font-weight:400}
-.bow-svg{width:78%;max-width:300px;margin-top:20px;flex:none;filter:drop-shadow(0 18px 24px rgba(150,40,90,.45))}
+.bow-svg{width:78%;max-width:300px;margin-top:20px;flex:none;display:block;filter:drop-shadow(0 10px 14px rgba(150,40,90,.25))}
 .btn-open{
   margin-top:auto;position:relative;z-index:6;display:inline-flex;align-items:center;gap:11px;cursor:pointer;
   font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#fff3df;
@@ -1252,98 +1252,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
 
           <!-- photorealistic-style satin ribbon bow (SVG): deep-pink loops with
                inner openings and pinch folds, wide V-cut tails, wrapped knot -->
-          <svg class="bow-svg" viewBox="0 0 320 240" aria-hidden="true">
-            <defs>
-              <linearGradient id="bowLoopL" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffd3e6"/><stop offset=".28" stop-color="#f9a8cb"/>
-                <stop offset=".52" stop-color="#f17fb2"/><stop offset=".78" stop-color="#e75497"/>
-                <stop offset="1" stop-color="#d8438a"/>
-              </linearGradient>
-              <linearGradient id="bowLoopR" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffd3e6"/><stop offset=".28" stop-color="#f9a8cb"/>
-                <stop offset=".52" stop-color="#f17fb2"/><stop offset=".78" stop-color="#e75497"/>
-                <stop offset="1" stop-color="#d8438a"/>
-              </linearGradient>
-              <radialGradient id="bowHole" cx=".4" cy=".35" r=".9">
-                <stop offset="0" stop-color="#e87bb0"/><stop offset=".55" stop-color="#cf4f8e"/>
-                <stop offset="1" stop-color="#a82c68"/>
-              </radialGradient>
-              <linearGradient id="bowTail" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#f8aecf"/><stop offset=".45" stop-color="#f07fb1"/>
-                <stop offset=".8" stop-color="#de5a9a"/><stop offset="1" stop-color="#c93f86"/>
-              </linearGradient>
-              <linearGradient id="bowKnot" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#f6b4d2"/><stop offset=".35" stop-color="#f28fbc"/>
-                <stop offset=".65" stop-color="#e966a3"/><stop offset="1" stop-color="#cf4a8b"/>
-              </linearGradient>
-              <pattern id="satinWeave" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-                <rect width="5" height="2.2" fill="#ffffff"/>
-              </pattern>
-              <clipPath id="bowClip">
-                <path d="M146 124 C134 154 120 182 102 208 L126 196 L140 222 C152 194 160 160 162 132 Z"/>
-                <path d="M174 124 C186 154 200 182 218 208 L194 196 L180 222 C168 194 160 160 158 132 Z"/>
-                <path d="M160 110 C140 52 86 20 48 36 C16 49 8 88 32 116 C56 144 112 150 144 130 C154 124 159 117 160 110 Z"/>
-                <path d="M160 110 C180 52 234 20 272 36 C304 49 312 88 288 116 C264 144 208 150 176 130 C166 124 161 117 160 110 Z"/>
-              </clipPath>
-              <filter id="softBlur" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="3"/>
-              </filter>
-              <filter id="fabricNoise" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/>
-                <feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.55 0.55 0.55 0 -0.85"/>
-              </filter>
-            </defs>
-            <!-- wide hanging tails (behind loops) -->
-            <path d="M146 124 C134 154 120 182 102 208 L126 196 L140 222 C152 194 160 160 162 132 Z" fill="url(#bowTail)" stroke="#b83a76" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M174 124 C186 154 200 182 218 208 L194 196 L180 222 C168 194 160 160 158 132 Z" fill="url(#bowTail)" stroke="#b83a76" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M146 124 C134 154 120 182 102 208 L126 196 L140 222 C152 194 160 160 162 132 Z" fill="url(#satinWeave)" opacity=".1"/>
-            <path d="M174 124 C186 154 200 182 218 208 L194 196 L180 222 C168 194 160 160 158 132 Z" fill="url(#satinWeave)" opacity=".1"/>
-            <path d="M146 130 C139 156 129 180 119 200 C132 180 142 154 148 136 Z" fill="#bf3f80" opacity=".4"/>
-            <path d="M174 130 C181 156 191 180 201 200 C188 180 178 154 172 136 Z" fill="#bf3f80" opacity=".4"/>
-            <path d="M136 142 C128 166 120 186 112 202" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".32"/>
-            <path d="M184 142 C192 166 200 186 208 202" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".32"/>
-            <path d="M154 144 C148 168 142 190 136 208" fill="none" stroke="#b83a76" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-            <path d="M166 144 C172 168 178 190 184 208" fill="none" stroke="#b83a76" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-            <!-- loops -->
-            <path d="M160 110 C140 52 86 20 48 36 C16 49 8 88 32 116 C56 144 112 150 144 130 C154 124 159 117 160 110 Z" fill="url(#bowLoopL)" stroke="#b83a76" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M160 110 C180 52 234 20 272 36 C304 49 312 88 288 116 C264 144 208 150 176 130 C166 124 161 117 160 110 Z" fill="url(#bowLoopR)" stroke="#b83a76" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M160 110 C140 52 86 20 48 36 C16 49 8 88 32 116 C56 144 112 150 144 130 C154 124 159 117 160 110 Z" fill="url(#satinWeave)" opacity=".1"/>
-            <path d="M160 110 C180 52 234 20 272 36 C304 49 312 88 288 116 C264 144 208 150 176 130 C166 124 161 117 160 110 Z" fill="url(#satinWeave)" opacity=".1"/>
-            <!-- loop inner openings -->
-            <path d="M147 106 C133 76 101 57 76 63 C61 67 58 86 73 101 C92 120 125 124 143 114 C147 111 148 109 147 106 Z" fill="url(#bowHole)" stroke="#a82c68" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M173 106 C187 76 219 57 244 63 C259 67 262 86 247 101 C228 120 195 124 177 114 C173 111 172 109 173 106 Z" fill="url(#bowHole)" stroke="#a82c68" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M78 73 C97 64 121 74 136 95" fill="none" stroke="#ffd9ea" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-            <path d="M242 73 C223 64 199 74 184 95" fill="none" stroke="#ffd9ea" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-            <!-- pinch folds radiating from the knot -->
-            <path d="M162 104 C136 88 110 76 86 70" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-            <path d="M158 116 C130 104 102 98 76 100" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-            <path d="M160 126 C132 122 106 124 84 132" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".4"/>
-            <path d="M162 109 C136 94 112 82 90 76" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
-            <path d="M158 121 C132 110 104 104 80 106" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
-            <path d="M158 104 C184 88 210 76 234 70" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-            <path d="M162 116 C190 104 218 98 244 100" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-            <path d="M160 126 C188 122 214 124 236 132" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".4"/>
-            <path d="M158 109 C184 94 208 82 230 76" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
-            <path d="M162 121 C188 110 216 104 240 106" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
-            <!-- satin sheen along top of loops (softened for photographic feel) -->
-            <g filter="url(#softBlur)">
-              <path d="M52 52 C80 30 120 34 142 60 C112 44 78 46 56 72 Z" fill="#ffffff" opacity=".45"/>
-              <path d="M268 52 C240 30 200 34 178 60 C208 44 242 46 264 72 Z" fill="#ffffff" opacity=".45"/>
-              <path d="M44 48 C76 28 118 30 144 56" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
-              <path d="M276 48 C244 28 202 30 176 56" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
-            </g>
-            <!-- knot shadow + wide wrapped knot -->
-            <ellipse cx="160" cy="140" rx="34" ry="9" fill="#a82c68" opacity=".28" filter="url(#softBlur)"/>
-            <rect x="136" y="90" width="48" height="38" rx="13" fill="url(#bowKnot)" stroke="#b83a76" stroke-width="2"/>
-            <path d="M146 92 C144 104 144 116 146 126" fill="none" stroke="#b83a76" stroke-width="2.2" opacity=".55"/>
-            <path d="M155 91 L155 127" fill="none" stroke="#b83a76" stroke-width="2.2" opacity=".45"/>
-            <path d="M164 91 L164 127" fill="none" stroke="#b83a76" stroke-width="2.2" opacity=".45"/>
-            <path d="M174 92 C176 104 176 116 174 126" fill="none" stroke="#b83a76" stroke-width="2.2" opacity=".55"/>
-            <rect x="140" y="93" width="40" height="7" rx="3.5" fill="#ffffff" opacity=".5"/>
-            <path d="M138 118 Q160 128 182 118 L182 123 Q160 133 138 123 Z" fill="#bf3f80" opacity=".35"/>
-            <!-- fine fabric grain over the whole bow -->
-            <g clip-path="url(#bowClip)"><rect width="320" height="240" filter="url(#fabricNoise)" opacity=".16"/></g>
-          </svg>
+          <img class="bow-svg" src="assets/ribbon-bow.png" alt="">
 
           <button class="btn-open" id="openBtn" type="button">Tap to Open <span class="arr" aria-hidden="true">›</span></button>
         </div>
