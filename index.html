@@ -365,12 +365,12 @@ body.opened .hero-wrap .rise{opacity:1; transform:none;}
   overflow:visible;
 }
 /* Ganeshji line art inside the monogram circle */
-.hero-wrap .hero-ganesh{display:block;width:82%;height:auto;overflow:visible}
-/* shared Ganeshji line-art sizes (symbol: #ganeshLine) */
-.ganesh-mark{display:block;color:#99875a;height:auto}
-.cover-ganesh{width:80px}
-.mini-ganesh{width:34px;margin:0 auto}
-.footer-ganesh{width:52px;margin:0 auto}
+.hero-wrap .hero-ganesh{display:block;width:68%;height:auto;overflow:visible}
+/* Ganeshji logo image sizes (assets/ganesh-logo.png) */
+.ganesh-mark{display:block;height:auto}
+.cover-ganesh{width:66px}
+.mini-ganesh{width:32px;margin:0 auto}
+.footer-ganesh{width:44px;margin:0 auto}
 
 /* ---------- typography : eyebrow, separators, names ---------- */
 .hero-wrap .hero-eyebrow{
@@ -1156,31 +1156,8 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
 </head>
 <body>
 
-<!-- Reusable Ganeshji line-art symbol (seated, blessing pose) — used at
-     every monogram spot: cover ring, hero circle, scroll, footer. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="ganeshLine" viewBox="0 0 200 232">
-      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <!-- stacked mukut ellipses + top dot + teardrop -->
-        <circle cx="100" cy="13" r="6" fill="currentColor" stroke="none"/>
-        <ellipse cx="100" cy="33" rx="14" ry="4.5" fill="currentColor" stroke="none"/>
-        <ellipse cx="100" cy="48" rx="20" ry="5" fill="currentColor" stroke="none"/>
-        <ellipse cx="100" cy="64" rx="27" ry="5.5" fill="currentColor" stroke="none"/>
-        <path d="M100 74 C105 82 105 89 100 93 C95 89 95 82 100 74 Z" fill="currentColor" stroke="none"/>
-        <!-- pointed ear arcs forming the head -->
-        <path d="M99 86 C82 66 52 58 27 80 C41 87 51 97 61 109 C73 122 91 120 98 107"/>
-        <path d="M101 86 C118 66 148 58 173 80 C159 87 149 97 139 109 C127 122 109 120 102 107"/>
-        <!-- small tusk accent where the trunk begins -->
-        <path d="M86 104 L99 113 L87 122 Z" fill="currentColor" stroke="none"/>
-        <!-- trunk: twin S-curves ending in a dot + fine tip -->
-        <path d="M103 104 C117 120 124 140 115 160 C106 180 86 192 66 200 C55 205 46 212 41 223"/>
-        <path d="M94 108 C104 122 107 138 99 154 C91 170 73 180 60 186 C53 189 49 194 51 200"/>
-        <circle cx="59" cy="204" r="5.5" fill="currentColor" stroke="none"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
+<!-- Ganeshji logo image (assets/ganesh-logo.png) is used at the cover
+     ring, hero circle, save-the-date scroll and footer. -->
 
 <canvas id="petals" aria-hidden="true"></canvas>
 
@@ -1265,7 +1242,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
               <ellipse cx="21" cy="16" rx="7.4" ry="3" fill="#b98a3e" transform="rotate(38 21 16)"/>
               <ellipse cx="17" cy="8" rx="6.6" ry="2.8" fill="#d3ab63" transform="rotate(24 17 8)"/>
             </svg>
-            <svg class="ganesh-mark cover-ganesh" viewBox="0 0 200 232" aria-hidden="true" focusable="false"><use href="#ganeshLine"/></svg>
+            <img class="ganesh-mark cover-ganesh" src="assets/ganesh-logo.png" alt="" aria-hidden="true">
           </div>
 
           <div class="b-name first">Milan</div>
@@ -1587,7 +1564,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
         <!-- circular monogram: burgundy script Aa + gold leaf sprig -->
         <div class="mono-circle hero-monogram rise" style="--d:.15s" role="img" aria-label="Lord Ganesh line art">
           <!-- Ganeshji line art (seated blessing pose, shared symbol) -->
-          <svg class="hero-ganesh ganesh-mark" viewBox="0 0 200 232" focusable="false" aria-hidden="true"><use href="#ganeshLine"/></svg>
+          <img class="hero-ganesh ganesh-mark" src="assets/ganesh-logo.png" alt="" aria-hidden="true">
         </div>
 
         <p class="eyebrow hero-eyebrow rise" style="--d:.3s">TOGETHER WITH THEIR FAMILIES</p>
@@ -1676,7 +1653,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
         <svg class="paper-flower bl" viewBox="0 0 48 48" aria-hidden="true"><g fill="#f4a9bf"><circle cx="16" cy="30" r="10"/><circle cx="30" cy="36" r="7" fill="#f9cfda"/></g><circle cx="17" cy="30" r="4" fill="#d3ab63"/></svg>
         <svg class="paper-flower br" viewBox="0 0 48 48" aria-hidden="true"><g fill="#f4a9bf"><circle cx="16" cy="30" r="10"/><circle cx="30" cy="36" r="7" fill="#f9cfda"/></g><circle cx="17" cy="30" r="4" fill="#d3ab63"/></svg>
         <div class="scroll-inner">
-          <div class="mini-mono"><svg class="ganesh-mark mini-ganesh" viewBox="0 0 200 232" aria-hidden="true" focusable="false"><use href="#ganeshLine"/></svg></div>
+          <div class="mini-mono"><img class="ganesh-mark mini-ganesh" src="assets/ganesh-logo.png" alt="" aria-hidden="true"></div>
           <p class="fri">Sunday</p>
           <p class="day">28</p>
           <p class="month">February</p>
@@ -1910,7 +1887,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
   </section>
 
   <footer>
-    <div class="mono-circle" style="margin:0 auto"><svg class="ganesh-mark footer-ganesh" viewBox="0 0 200 232" aria-hidden="true" focusable="false"><use href="#ganeshLine"/></svg></div>
+    <div class="mono-circle" style="margin:0 auto"><img class="ganesh-mark footer-ganesh" src="assets/ganesh-logo.png" alt="" aria-hidden="true"></div>
     <div class="footer-flourish" aria-hidden="true">
       <span class="fl-line fl-line--l"></span>
       <svg viewBox="-28 -28 56 56" width="22" height="22" focusable="false" aria-hidden="true"><use href="#blossomHero"/></svg>
@@ -2046,7 +2023,7 @@ function applySiteContent(SITE){
   if(pNames[1]) pNames[1].textContent = (c.brideFather || "") + " & " + (c.brideMother || "");
 
   /* save-the-date scroll */
-  const mini = q(".scroll-inner .mini-mono"); if(mini && !mini.querySelector("svg")) mini.textContent = gInit + bInit.toLowerCase();
+  const mini = q(".scroll-inner .mini-mono"); if(mini && !mini.querySelector("svg,img")) mini.textContent = gInit + bInit.toLowerCase();
   const fri = q(".scroll-inner .fri"); if(fri) fri.textContent = w.weekday || "";
   const day = q(".scroll-inner .day"); if(day) day.textContent = w.day || "";
   const mon = q(".scroll-inner .month"); if(mon) mon.textContent = w.month || "";
