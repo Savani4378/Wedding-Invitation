@@ -20,6 +20,10 @@
       groomMother: 'Mrs. Manula Savani',
       brideFather: 'Mr. Vikram Murja',
       brideMother: 'Mrs. Kavita Murja',
+      groomFatherGu: 'શ્રી મુકેશ સવાણી',
+      groomMotherGu: 'શ્રીમતી મનુલા સવાણી',
+      brideFatherGu: 'શ્રી વિક્રમ મુરજા',
+      brideMotherGu: 'શ્રીમતી કવિતા મુરજા',
       hashtag: '#MilanWedsPurvisha',
       closingLine: 'With love, the Savani & Murja families'
     },

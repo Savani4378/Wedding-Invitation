@@ -2463,6 +2463,26 @@ function collectI18n(){
    edited English strings are collected before language is re-applied. */
 window.__recollectI18n = function(){ textRecords.length = 0; collectI18n(); };
 collectI18n();
+const __NAME_TOKENS = { 'Mr.':'શ્રી', 'Mrs.':'શ્રીમતી', 'Shri':'શ્રી', 'Smt.':'શ્રીમતી', '&':'અને',
+  'Mukesh':'મુકેશ', 'Manula':'મનુલા', 'Manjula':'મંજુલા', 'Savani':'સવાણી', 'Vikram':'વિક્રમ', 'Kavita':'કવિતા',
+  'Ghanshaym':'ઘનશ્યામ', 'Ghanshyam':'ઘનશ્યામ', 'Morja':'મોરજા', 'Murja':'મુરજા' };
+function __transliterateNames(text){
+  return String(text).split(' ').map(tok => {
+    const clean = tok.replace(/[.,]$/, '');
+    /* honorifics (Mr./Mrs.) match with their dot — drop it in Gujarati */
+    return __NAME_TOKENS[clean] || __NAME_TOKENS[tok] || tok;
+  }).join(' ');
+}
+function __parentsLine(l, father, mother, fatherGu, motherGu, defF, defM, defFGu, defMGu){
+  const en = father + ' & ' + mother;
+  if(l !== 'gu') return en;
+  const enIsDefault = father === defF && mother === defM;
+  const guIsDefault = fatherGu === defFGu && motherGu === defMGu;
+  /* English names edited in admin but Gujarati fields still factory
+     defaults -> transliterate the edited English names token by token */
+  if(!enIsDefault && guIsDefault) return __transliterateNames(en);
+  return (fatherGu && motherGu) ? fatherGu + ' અને ' + motherGu : __transliterateNames(en);
+}
 function applyLang(l){
   window.__lang = l;
   document.documentElement.lang = l;
@@ -2506,6 +2526,21 @@ function applyLang(l){
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  /* Parents' names are admin-edited content, so the static dictionary
+     cannot cover arbitrary edits — resolve them from SITE_CONTENT on
+     every language change (English fields / Gujarati fields / fallback
+     token transliteration). */
+  try{
+    const sc = window.SITE_CONTENT && window.SITE_CONTENT.couple;
+    const def = (window.DEFAULT_CONTENT && window.DEFAULT_CONTENT.couple) || {};
+    const pEls = document.querySelectorAll('.parent-names');
+    if(sc && pEls.length >= 2){
+      pEls[0].textContent = __parentsLine(l, sc.groomFather || '', sc.groomMother || '', sc.groomFatherGu, sc.groomMotherGu,
+        def.groomFather, def.groomMother, def.groomFatherGu, def.groomMotherGu);
+      pEls[1].textContent = __parentsLine(l, sc.brideFather || '', sc.brideMother || '', sc.brideFatherGu, sc.brideMotherGu,
+        def.brideFather, def.brideMother, def.brideFatherGu, def.brideMotherGu);
+    }
+  }catch(e){}
   try{ localStorage.setItem('invite-lang', l); }catch(e){}
 }
 document.querySelectorAll('.lang-toggle button').forEach(btn=>{
