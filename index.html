@@ -112,7 +112,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.1;color
 .weds-row .weds{font-family:var(--script);font-size:31px;color:var(--gold);line-height:1.1;padding:0 2px}
 .book-date{margin-top:15px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;color:#8a4a63}
 .book-date .sep{color:var(--gold);margin:0 5px;font-weight:400}
-.bow-svg{width:75%;max-width:282px;margin-top:22px;flex:none;filter:drop-shadow(0 16px 20px rgba(165,60,100,.35))}
+.bow-svg{width:78%;max-width:300px;margin-top:20px;flex:none;filter:drop-shadow(0 18px 24px rgba(150,40,90,.45))}
 .btn-open{
   margin-top:auto;position:relative;z-index:6;display:inline-flex;align-items:center;gap:11px;cursor:pointer;
   font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#fff3df;
@@ -1273,64 +1273,82 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
           <div class="b-name">Purvisha</div>
           <div class="book-date">28 · 02 · 2027<span class="sep">|</span>SURAT</div>
 
-          <!-- realistic satin ribbon bow (SVG): layered loops with folds/sheens,
-               hanging tails with V-cuts, fabric weave, wrapped knot -->
-          <svg class="bow-svg" viewBox="0 0 300 212" aria-hidden="true">
+          <!-- photorealistic-style satin ribbon bow (SVG): deep-pink loops with
+               inner openings and pinch folds, wide V-cut tails, wrapped knot -->
+          <svg class="bow-svg" viewBox="0 0 320 240" aria-hidden="true">
             <defs>
-              <linearGradient id="bowLoop" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffe6f0"/><stop offset=".35" stop-color="#fbd0e2"/>
-                <stop offset=".62" stop-color="#f49bc0"/><stop offset=".85" stop-color="#ec79a8"/>
-                <stop offset="1" stop-color="#df639c"/>
+              <linearGradient id="bowLoopL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd3e6"/><stop offset=".28" stop-color="#f9a8cb"/>
+                <stop offset=".52" stop-color="#f17fb2"/><stop offset=".78" stop-color="#e75497"/>
+                <stop offset="1" stop-color="#d8438a"/>
               </linearGradient>
+              <linearGradient id="bowLoopR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffd3e6"/><stop offset=".28" stop-color="#f9a8cb"/>
+                <stop offset=".52" stop-color="#f17fb2"/><stop offset=".78" stop-color="#e75497"/>
+                <stop offset="1" stop-color="#d8438a"/>
+              </linearGradient>
+              <radialGradient id="bowHole" cx=".4" cy=".35" r=".9">
+                <stop offset="0" stop-color="#e87bb0"/><stop offset=".55" stop-color="#cf4f8e"/>
+                <stop offset="1" stop-color="#a82c68"/>
+              </radialGradient>
               <linearGradient id="bowTail" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#f9bcd6"/><stop offset=".55" stop-color="#f08bb6"/>
-                <stop offset="1" stop-color="#d95f9b"/>
+                <stop offset="0" stop-color="#f8aecf"/><stop offset=".45" stop-color="#f07fb1"/>
+                <stop offset=".8" stop-color="#de5a9a"/><stop offset="1" stop-color="#c93f86"/>
               </linearGradient>
               <linearGradient id="bowKnot" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#f9c3da"/><stop offset=".38" stop-color="#f6a8c9"/>
-                <stop offset=".68" stop-color="#ef87b3"/><stop offset="1" stop-color="#d95f9b"/>
+                <stop offset="0" stop-color="#f6b4d2"/><stop offset=".35" stop-color="#f28fbc"/>
+                <stop offset=".65" stop-color="#e966a3"/><stop offset="1" stop-color="#cf4a8b"/>
               </linearGradient>
-              <pattern id="satinWeave" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-                <rect width="7" height="3.2" fill="#ffffff"/>
+              <pattern id="satinWeave" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                <rect width="5" height="2.2" fill="#ffffff"/>
               </pattern>
             </defs>
-            <!-- hanging tails (behind loops) -->
-            <path d="M138 108 C126 140 112 168 98 192 L118 183 L130 202 C140 174 148 142 152 114 Z" fill="url(#bowTail)" stroke="#c2508c" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M162 108 C174 140 188 168 202 192 L182 183 L170 202 C160 174 152 142 148 114 Z" fill="url(#bowTail)" stroke="#c2508c" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M138 108 C126 140 112 168 98 192 L118 183 L130 202 C140 174 148 142 152 114 Z" fill="url(#satinWeave)" opacity=".08"/>
-            <path d="M162 108 C174 140 188 168 202 192 L182 183 L170 202 C160 174 152 142 148 114 Z" fill="url(#satinWeave)" opacity=".08"/>
-            <path d="M138 112 C131 138 122 162 112 184 C124 166 134 140 140 118 Z" fill="#c74b8c" opacity=".45"/>
-            <path d="M162 112 C169 138 178 162 188 184 C176 166 166 140 160 118 Z" fill="#c74b8c" opacity=".45"/>
-            <path d="M128 128 C120 150 112 168 104 184" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".32"/>
-            <path d="M172 128 C180 150 188 168 196 184" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".32"/>
+            <!-- wide hanging tails (behind loops) -->
+            <path d="M146 124 C134 154 120 182 102 208 L126 196 L140 222 C152 194 160 160 162 132 Z" fill="url(#bowTail)" stroke="#b83a76" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M174 124 C186 154 200 182 218 208 L194 196 L180 222 C168 194 160 160 158 132 Z" fill="url(#bowTail)" stroke="#b83a76" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M146 124 C134 154 120 182 102 208 L126 196 L140 222 C152 194 160 160 162 132 Z" fill="url(#satinWeave)" opacity=".1"/>
+            <path d="M174 124 C186 154 200 182 218 208 L194 196 L180 222 C168 194 160 160 158 132 Z" fill="url(#satinWeave)" opacity=".1"/>
+            <path d="M146 130 C139 156 129 180 119 200 C132 180 142 154 148 136 Z" fill="#bf3f80" opacity=".4"/>
+            <path d="M174 130 C181 156 191 180 201 200 C188 180 178 154 172 136 Z" fill="#bf3f80" opacity=".4"/>
+            <path d="M136 142 C128 166 120 186 112 202" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".32"/>
+            <path d="M184 142 C192 166 200 186 208 202" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".32"/>
+            <path d="M154 144 C148 168 142 190 136 208" fill="none" stroke="#b83a76" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+            <path d="M166 144 C172 168 178 190 184 208" fill="none" stroke="#b83a76" stroke-width="3" stroke-linecap="round" opacity=".45"/>
             <!-- loops -->
-            <path d="M150 100 C124 58 64 32 30 58 C6 76 12 112 52 126 C98 142 138 122 150 100 Z" fill="url(#bowLoop)" stroke="#c2508c" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M150 100 C176 58 236 32 270 58 C294 76 288 112 248 126 C202 142 162 122 150 100 Z" fill="url(#bowLoop)" stroke="#c2508c" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M150 100 C124 58 64 32 30 58 C6 76 12 112 52 126 C98 142 138 122 150 100 Z" fill="url(#satinWeave)" opacity=".08"/>
-            <path d="M150 100 C176 58 236 32 270 58 C294 76 288 112 248 126 C202 142 162 122 150 100 Z" fill="url(#satinWeave)" opacity=".08"/>
-            <!-- loop underside shading + inner folds -->
-            <path d="M52 114 C86 132 122 126 142 106 C118 124 84 126 52 114 Z" fill="#d65490" opacity=".28"/>
-            <path d="M248 114 C214 132 178 126 158 106 C182 124 216 126 248 114 Z" fill="#d65490" opacity=".28"/>
-            <path d="M150 100 C134 84 110 72 90 74 C108 92 126 104 150 110 Z" fill="#cf4f8e" opacity=".5"/>
-            <path d="M150 100 C166 84 190 72 210 74 C192 92 174 104 150 110 Z" fill="#cf4f8e" opacity=".5"/>
-            <!-- satin creases -->
-            <path d="M98 60 C88 82 86 104 94 124" fill="none" stroke="#cf5f9c" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-            <path d="M122 56 C114 80 114 102 122 122" fill="none" stroke="#e88bb6" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-            <path d="M202 60 C212 82 214 104 206 124" fill="none" stroke="#cf5f9c" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-            <path d="M178 56 C186 80 186 102 178 122" fill="none" stroke="#e88bb6" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-            <!-- top sheen highlights -->
-            <path d="M54 66 C82 44 118 38 142 54 C112 46 78 52 58 78 Z" fill="#ffffff" opacity=".5"/>
-            <path d="M246 66 C218 44 182 38 158 54 C188 46 222 52 242 78 Z" fill="#ffffff" opacity=".5"/>
-            <path d="M44 62 C76 40 116 34 140 52" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
-            <path d="M256 62 C224 40 184 34 160 52" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
-            <!-- knot shadow + wrapped knot -->
-            <ellipse cx="150" cy="130" rx="30" ry="8" fill="#b93f7c" opacity=".22"/>
-            <rect x="131" y="80" width="38" height="46" rx="15" fill="url(#bowKnot)" stroke="#bd4a87" stroke-width="1.8"/>
-            <path d="M140 83 C138 97 138 111 140 123" fill="none" stroke="#bd4a87" stroke-width="2" opacity=".6"/>
-            <path d="M150 81 L150 125" fill="none" stroke="#bd4a87" stroke-width="2" opacity=".45"/>
-            <path d="M160 83 C162 97 162 111 160 123" fill="none" stroke="#bd4a87" stroke-width="2" opacity=".6"/>
-            <path d="M134 118 Q150 126 166 118 L166 122 Q150 130 134 122 Z" fill="#c74b8c" opacity=".35"/>
-            <rect x="135" y="84" width="7" height="38" rx="3.5" fill="#ffffff" opacity=".45"/>
+            <path d="M160 110 C140 52 86 20 48 36 C16 49 8 88 32 116 C56 144 112 150 144 130 C154 124 159 117 160 110 Z" fill="url(#bowLoopL)" stroke="#b83a76" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M160 110 C180 52 234 20 272 36 C304 49 312 88 288 116 C264 144 208 150 176 130 C166 124 161 117 160 110 Z" fill="url(#bowLoopR)" stroke="#b83a76" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M160 110 C140 52 86 20 48 36 C16 49 8 88 32 116 C56 144 112 150 144 130 C154 124 159 117 160 110 Z" fill="url(#satinWeave)" opacity=".1"/>
+            <path d="M160 110 C180 52 234 20 272 36 C304 49 312 88 288 116 C264 144 208 150 176 130 C166 124 161 117 160 110 Z" fill="url(#satinWeave)" opacity=".1"/>
+            <!-- loop inner openings -->
+            <path d="M147 106 C133 76 101 57 76 63 C61 67 58 86 73 101 C92 120 125 124 143 114 C147 111 148 109 147 106 Z" fill="url(#bowHole)" stroke="#a82c68" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M173 106 C187 76 219 57 244 63 C259 67 262 86 247 101 C228 120 195 124 177 114 C173 111 172 109 173 106 Z" fill="url(#bowHole)" stroke="#a82c68" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M78 73 C97 64 121 74 136 95" fill="none" stroke="#ffd9ea" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            <path d="M242 73 C223 64 199 74 184 95" fill="none" stroke="#ffd9ea" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            <!-- pinch folds radiating from the knot -->
+            <path d="M162 104 C136 88 110 76 86 70" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+            <path d="M158 116 C130 104 102 98 76 100" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+            <path d="M160 126 C132 122 106 124 84 132" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+            <path d="M162 109 C136 94 112 82 90 76" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+            <path d="M158 121 C132 110 104 104 80 106" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+            <path d="M158 104 C184 88 210 76 234 70" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+            <path d="M162 116 C190 104 218 98 244 100" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+            <path d="M160 126 C188 122 214 124 236 132" fill="none" stroke="#a82c68" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+            <path d="M158 109 C184 94 208 82 230 76" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+            <path d="M162 121 C188 110 216 104 240 106" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+            <!-- satin sheen along top of loops -->
+            <path d="M52 52 C80 30 120 34 142 60 C112 44 78 46 56 72 Z" fill="#ffffff" opacity=".45"/>
+            <path d="M268 52 C240 30 200 34 178 60 C208 44 242 46 264 72 Z" fill="#ffffff" opacity=".45"/>
+            <path d="M44 48 C76 28 118 30 144 56" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+            <path d="M276 48 C244 28 202 30 176 56" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+            <!-- knot shadow + wide wrapped knot -->
+            <ellipse cx="160" cy="140" rx="34" ry="9" fill="#a82c68" opacity=".28"/>
+            <rect x="136" y="90" width="48" height="38" rx="13" fill="url(#bowKnot)" stroke="#b83a76" stroke-width="2"/>
+            <path d="M146 92 C144 104 144 116 146 126" fill="none" stroke="#b83a76" stroke-width="2.2" opacity=".55"/>
+            <path d="M155 91 L155 127" fill="none" stroke="#b83a76" stroke-width="2.2" opacity=".45"/>
+            <path d="M164 91 L164 127" fill="none" stroke="#b83a76" stroke-width="2.2" opacity=".45"/>
+            <path d="M174 92 C176 104 176 116 174 126" fill="none" stroke="#b83a76" stroke-width="2.2" opacity=".55"/>
+            <rect x="140" y="93" width="40" height="7" rx="3.5" fill="#ffffff" opacity=".5"/>
+            <path d="M138 118 Q160 128 182 118 L182 123 Q160 133 138 123 Z" fill="#bf3f80" opacity=".35"/>
           </svg>
 
           <button class="btn-open" id="openBtn" type="button">Tap to Open <span class="arr" aria-hidden="true">›</span></button>
