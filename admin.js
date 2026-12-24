@@ -26,6 +26,9 @@
   let dirty = false;
   let appInitialized = false;
   let rsvpCache = [];
+  let rsvpFilter = 'all';
+  let rsvpQuery = '';
+  let rsvpSort = 'new';
 
   /* ---------- tiny path helpers ---------- */
   function getPath(obj, path) {
@@ -333,32 +336,117 @@
     }
   }
 
+  function relTime(iso) {
+    if (!iso) return '';
+    const t = new Date(iso).getTime();
+    if (isNaN(t)) return '';
+    const s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+    if (s < 60) return 'just now';
+    const m = Math.floor(s / 60);
+    if (m < 60) return m + 'm ago';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + 'h ago';
+    const d = Math.floor(h / 24);
+    if (d < 30) return d + 'd ago';
+    return new Date(iso).toLocaleDateString();
+  }
+  function initials(name) {
+    return String(name || '?').trim().split(/\s+/).slice(0, 2)
+      .map((w) => w.charAt(0).toUpperCase()).join('') || '?';
+  }
+  function isAccept(r) { return r.attend !== 'Regretfully Declines'; }
+  function filteredRsvps() {
+    let list = [...rsvpCache];
+    if (rsvpFilter === 'accept') list = list.filter(isAccept);
+    else if (rsvpFilter === 'decline') list = list.filter((r) => !isAccept(r));
+    const q = rsvpQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter((r) =>
+        [r.name, r.phone, r.message].some((v) => String(v || '').toLowerCase().includes(q)));
+    }
+    if (rsvpSort === 'old') list.reverse();
+    else if (rsvpSort === 'name') list.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    else if (rsvpSort === 'guests') list.sort((a, b) => (b.guests || 0) - (a.guests || 0));
+    /* 'new' = API order (newest first) */
+    return list;
+  }
+
   function renderRsvps() {
     const wrap = $('#rsvpTableWrap');
+    if (!wrap) return;
+    const total = rsvpCache.length;
+    const accepted = rsvpCache.filter(isAccept);
+    const expected = accepted.reduce((sum, r) => sum + (parseInt(r.guests, 10) || 0), 0);
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    set('#statTotal', total);
+    set('#statAccept', accepted.length);
+    set('#statDecline', total - accepted.length);
+    set('#statGuests', expected);
+
     const badge = $('#rsvpCount');
-    if (badge) { badge.hidden = !rsvpCache.length; badge.textContent = rsvpCache.length; }
+    if (badge) { badge.hidden = !total; badge.textContent = total; }
     const upd = $('#rsvpUpdated');
-    if (upd) upd.textContent = rsvpCache.length + ' response(s) so far.';
-    if (!rsvpCache.length) {
-      wrap.innerHTML = '<p class="hint">No RSVPs yet. As guests respond, they will appear here.</p>';
+    if (upd) upd.textContent = total
+      ? `${expected} guest(s) expected at the venue · ${accepted.length} attending · ${total - accepted.length} declined.`
+      : 'No responses yet.';
+
+    if (!total) {
+      wrap.innerHTML = `<div class="empty-state">
+        <div class="ring" aria-hidden="true">♥</div>
+        <h3>No RSVPs yet</h3>
+        <p>As guests open the invitation and respond, their answers will appear here —
+           with phone numbers, guest counts and messages for the couple.<br>
+           Share the invitation link, then hit <strong>Reload</strong> to check for new responses.</p>
+      </div>`;
       return;
     }
-    const rows = rsvpCache.map((r) => {
+
+    const list = filteredRsvps();
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty-state">
+        <div class="ring" aria-hidden="true">⌕</div>
+        <h3>No guests match</h3>
+        <p>Nothing matches the current search/filter. Try a different name, or clear the filter above.</p>
+      </div>`;
+      return;
+    }
+
+    const rows = list.map((r) => {
+      const accepts = isAccept(r);
       const when = r.created_at ? new Date(r.created_at).toLocaleString() : '—';
-      const accepts = r.attend !== 'Regretfully Declines';
+      const rel = relTime(r.created_at);
+      const telHref = r.phone ? String(r.phone).replace(/[^\d+]/g, '') : '';
+      const waDigits = r.phone ? String(r.phone).replace(/\D/g, '') : '';
+      const phoneCell = r.phone
+        ? `<span class="phone-links"><a href="tel:${esc(telHref)}">${esc(r.phone)}</a>` +
+          (waDigits.length >= 7
+            ? `<a class="mini-btn" href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noopener" title="Message on WhatsApp" aria-label="WhatsApp ${esc(r.name)}">💬</a>`
+            : '') + '</span>'
+        : '<span class="pill no">not given</span>';
       return `<tr>
-        <td><strong>${esc(r.name)}</strong><br><small>${esc(when)}</small></td>
-        <td>${r.phone ? esc(r.phone) : '<span class="pill no">not given</span>'}</td>
-        <td><span class="pill${accepts ? '' : ' no'}">${esc(r.attend || '—')}</span></td>
-        <td>${r.guests == null ? '—' : esc(r.guests)}</td>
-        <td>${esc(r.message || '—')}</td>
-        <td><button type="button" class="icon-btn remove" data-del="${esc(r.id)}" title="Delete RSVP" aria-label="Delete RSVP">✕</button></td>
+        <td data-label="Guest"><div class="guest-cell"><span class="avatar" aria-hidden="true">${esc(initials(r.name))}</span>
+          <span><span class="guest-name">${esc(r.name)}</span><br><span class="guest-when">${esc(when)}${rel ? ' · ' + esc(rel) : ''}</span></span></div></td>
+        <td data-label="Phone">${phoneCell}</td>
+        <td data-label="Response"><span class="pill${accepts ? '' : ' no'}">${esc(r.attend || '—')}</span></td>
+        <td data-label="Guests">${r.guests == null ? '—' : esc(r.guests)}</td>
+        <td data-label="Message" class="msg-cell"><span class="msg">${r.message ? esc(r.message) : '<span class="dim">—</span>'}</span></td>
+        <td><button type="button" class="icon-btn remove" data-del="${esc(r.id)}" title="Delete RSVP" aria-label="Delete RSVP from ${esc(r.name)}">✕</button></td>
       </tr>`;
     }).join('');
     wrap.innerHTML = `<table><thead><tr><th>Guest</th><th>Phone</th><th>Response</th><th>Guests</th><th>Message</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+
+    /* two-step delete: first click arms ("Sure?"), second click deletes */
     $$('[data-del]', wrap).forEach((btn) => {
       btn.addEventListener('click', async () => {
-        if (!confirm('Delete this RSVP permanently?')) return;
+        if (!btn.classList.contains('confirming')) {
+          btn.classList.add('confirming');
+          btn.textContent = 'Sure?';
+          btn.title = 'Click again to delete permanently';
+          setTimeout(() => {
+            if (btn.isConnected) { btn.classList.remove('confirming'); btn.innerHTML = '✕'; btn.title = 'Delete RSVP'; }
+          }, 3000);
+          return;
+        }
         try {
           const { ok } = await api('/api/rsvps?id=' + encodeURIComponent(btn.dataset.del), {
             method: 'DELETE', headers: authHeaders()
@@ -370,12 +458,13 @@
   }
 
   function exportCsv() {
-    if (!rsvpCache.length) { toast('No RSVPs to export yet.'); return; }
+    const list = filteredRsvps();
+    if (!list.length) { toast('No RSVPs to export for the current filter.'); return; }
     const cell = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const lines = [['Name', 'Phone', 'Response', 'Guests', 'Message', 'Language', 'Submitted'].join(',')];
-    rsvpCache.forEach((r) => lines.push([r.name, r.phone, r.attend, r.guests, r.message, r.lang, r.created_at].map(cell).join(',')));
+    list.forEach((r) => lines.push([r.name, r.phone, r.attend, r.guests, r.message, r.lang, r.created_at].map(cell).join(',')));
     download(new Blob([lines.join('\n')], { type: 'text/csv' }), 'rsvps.csv');
-    toast('RSVP list downloaded.');
+    toast('Downloaded ' + list.length + ' RSVP(s) as CSV.');
   }
 
   /* ---------- export / import / reset ---------- */
@@ -449,6 +538,17 @@
     $('#reloadPreview').addEventListener('click', reloadPreview);
     $('#reloadRsvps').addEventListener('click', loadRsvps);
     $('#exportCsvBtn').addEventListener('click', exportCsv);
+    const rsvpSearch = $('#rsvpSearch');
+    if (rsvpSearch) rsvpSearch.addEventListener('input', () => { rsvpQuery = rsvpSearch.value; renderRsvps(); });
+    $$('.chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        rsvpFilter = chip.dataset.filter;
+        $$('.chip').forEach((c) => c.classList.toggle('active', c === chip));
+        renderRsvps();
+      });
+    });
+    const rsvpSortSel = $('#rsvpSort');
+    if (rsvpSortSel) rsvpSortSel.addEventListener('change', () => { rsvpSort = rsvpSortSel.value; renderRsvps(); });
     $('#exportBtn').addEventListener('click', exportJson);
     $('#resetBtn').addEventListener('click', () => {
       if (!confirm('Reset the editor to factory defaults? (Nothing is published until you Save.)')) return;

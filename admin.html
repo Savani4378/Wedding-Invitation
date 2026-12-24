@@ -177,9 +177,32 @@
       <section class="panel" data-panel="responses">
         <h2>Guest RSVPs</h2>
         <p class="note">Every response guests submit is stored in Neon. <span id="rsvpUpdated"></span></p>
+
+        <div class="stat-cards" aria-label="RSVP summary">
+          <div class="stat-card"><span class="stat-num" id="statTotal">0</span><span class="stat-lab">Total responses</span></div>
+          <div class="stat-card ok"><span class="stat-num" id="statAccept">0</span><span class="stat-lab">Joyfully accepts</span></div>
+          <div class="stat-card no"><span class="stat-num" id="statDecline">0</span><span class="stat-lab">Regretfully declines</span></div>
+          <div class="stat-card gold"><span class="stat-num" id="statGuests">0</span><span class="stat-lab">Expected at venue</span></div>
+        </div>
+
+        <div class="toolbar">
+          <input id="rsvpSearch" type="search" placeholder="Search name, phone or message…" aria-label="Search RSVPs">
+          <div class="chips" role="group" aria-label="Filter by response">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="accept">Accepts</button>
+            <button type="button" class="chip" data-filter="decline">Declines</button>
+          </div>
+          <select id="rsvpSort" aria-label="Sort RSVPs">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="name">Name A–Z</option>
+            <option value="guests">Most guests</option>
+          </select>
+        </div>
+
         <div class="row-actions">
           <button id="reloadRsvps" class="btn outline" type="button">↻ Reload</button>
-          <button id="exportCsvBtn" class="btn outline" type="button">Export CSV</button>
+          <button id="exportCsvBtn" class="btn outline" type="button">Export CSV (filtered)</button>
         </div>
         <div id="rsvpTableWrap"><p class="hint">Loading…</p></div>
       </section>

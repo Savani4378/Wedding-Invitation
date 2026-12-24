@@ -106,6 +106,44 @@ button{font:inherit}
 
 /* ---------- RSVP table ---------- */
 .row-actions{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+
+/* ---------- RSVP stats + toolbar ---------- */
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
+.stat-card{background:#fffafd;border:1px solid var(--line);border-top:3px solid var(--burgundy-2);border-radius:16px;padding:18px 16px;text-align:center}
+.stat-card.ok{border-top-color:#5da75d}
+.stat-card.no{border-top-color:var(--muted)}
+.stat-card.gold{border-top-color:var(--gold)}
+.stat-num{display:block;font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;line-height:1;color:var(--burgundy)}
+.stat-lab{display:block;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar input[type="search"]{flex:1;min-width:210px;padding:12px 15px;border:1.5px solid var(--line);border-radius:999px;font-size:13.5px;font-family:inherit;background:#fffafd}
+.toolbar input[type="search"]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.2)}
+.toolbar select{padding:11px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:13px;font-family:inherit;background:#fffafd;color:var(--ink);cursor:pointer}
+.chips{display:flex;gap:7px}
+.chip{padding:9px 17px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:.2s}
+.chip:hover{border-color:var(--gold)}
+.chip.active{background:var(--burgundy);border-color:var(--burgundy);color:#fff3df}
+
+/* ---------- RSVP rows ---------- */
+.guest-cell{display:flex;align-items:center;gap:12px;min-width:170px}
+.avatar{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;letter-spacing:.03em;
+  background:linear-gradient(140deg,#a41640,#7c1230);border:1.5px solid var(--gold)}
+.guest-name{font-weight:600;color:var(--burgundy);font-size:14px;line-height:1.3}
+.guest-when{font-size:11.5px;color:var(--muted)}
+.phone-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.phone-links a{color:var(--burgundy);text-decoration:none;font-weight:500}
+.phone-links a:hover{text-decoration:underline}
+.mini-btn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--burgundy);cursor:pointer;text-decoration:none;font-size:13px;flex:none}
+.mini-btn:hover{border-color:var(--gold);background:#fff9f5}
+.msg{max-width:300px;color:var(--ink);white-space:pre-line;word-break:break-word}
+.dim{color:var(--muted)}
+.icon-btn.confirming{width:auto;border-radius:999px;padding:0 13px;background:var(--danger);border-color:var(--danger);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em}
+
+/* ---------- RSVP empty state ---------- */
+.empty-state{text-align:center;padding:44px 24px;border:1.5px dashed var(--line);border-radius:18px;background:#fffafd}
+.empty-state .ring{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:30px;color:var(--gold);background:#fff}
+.empty-state h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--burgundy);margin-bottom:8px}
+.empty-state p{font-size:13px;color:var(--muted);line-height:1.7;max-width:440px;margin:0 auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:10px 10px;border-bottom:2px solid var(--line)}
 td{padding:11px 10px;border-bottom:1px solid #f6e3ea;vertical-align:top;line-height:1.5}
@@ -130,4 +168,16 @@ tr:hover td{background:#fff7fa}
   .story-row img{width:64px;height:82px}
   .panel{padding:20px 17px}
   table{font-size:12px}
+}
+
+/* ---------- RSVP table → cards on small screens ---------- */
+@media (max-width:640px){
+  .stat-cards{grid-template-columns:1fr 1fr}
+  #rsvpTableWrap table,#rsvpTableWrap thead,#rsvpTableWrap tbody,#rsvpTableWrap tr,#rsvpTableWrap td{display:block;width:100%}
+  #rsvpTableWrap thead{display:none}
+  #rsvpTableWrap tr{border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:13px;background:#fffafd}
+  #rsvpTableWrap td{border:none;padding:5px 0;display:flex;align-items:center;gap:10px}
+  #rsvpTableWrap td[data-label]::before{content:attr(data-label);flex:none;width:82px;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  #rsvpTableWrap td.msg-cell{align-items:flex-start}
+  .msg{max-width:none}
 }
