@@ -1142,7 +1142,7 @@ html.lang-gu :is(h1,h2,h3,.names,.parent-names,.pleasure,.count-see,.dc-val,.ven
 }
 html.lang-gu .story-card .cap{font-family:'Noto Serif Gujarati',serif;font-size:16.5px;letter-spacing:0}
 html.lang-gu .weds{font-family:'Noto Serif Gujarati',serif;font-size:21px}
-html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,.btn-reception,.when,.countdown .l,.book-date,.scroll-cue,.hero-scroll-cue,.pull-hint,.swipe-hint,.tiny,.invited .itx,.lang-toggle button){
+html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,.btn-reception,.when,.countdown .l,.book-date,.scroll-cue,.hero-scroll-cue,.pull-hint,.swipe-hint,.tiny,.invited .itx,.lang-toggle button,.scroll-inner .fri){
   letter-spacing:.04em;font-family:'Noto Sans Gujarati','Montserrat',sans-serif;
 }
 </style>
@@ -1576,7 +1576,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
 
     <div class="scroll-widget">
       <div class="roller" aria-hidden="true"></div>
-      <div class="scroll-paper" id="scrollPaper" style="height:74px">
+      <div class="scroll-paper" id="scrollPaper" style="height:0px">
         <svg class="paper-flower bl" viewBox="0 0 48 48" aria-hidden="true"><g fill="#f4a9bf"><circle cx="16" cy="30" r="10"/><circle cx="30" cy="36" r="7" fill="#f9cfda"/></g><circle cx="17" cy="30" r="4" fill="#d3ab63"/></svg>
         <svg class="paper-flower br" viewBox="0 0 48 48" aria-hidden="true"><g fill="#f4a9bf"><circle cx="16" cy="30" r="10"/><circle cx="30" cy="36" r="7" fill="#f9cfda"/></g><circle cx="17" cy="30" r="4" fill="#d3ab63"/></svg>
         <div class="scroll-inner">
@@ -2140,7 +2140,7 @@ $("#addToCalBtn").addEventListener("click", ()=>{
 
 /* ---------- pull-to-reveal tassel ---------- */
 const paper = $("#scrollPaper"), handle = $("#pullHandle"), hint = $("#pullHint");
-const PAPER_MIN = 74, PAPER_MAX = 252;
+const PAPER_MIN = 0, PAPER_MAX = 252;
 let revealed = false, dragging = false, startY = 0, startH = PAPER_MIN;
 function reveal(){
   if(revealed) return; revealed = true; dragging = false;
