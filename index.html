@@ -1578,7 +1578,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
         <svg class="paper-flower bl" viewBox="0 0 48 48" aria-hidden="true"><g fill="#f4a9bf"><circle cx="16" cy="30" r="10"/><circle cx="30" cy="36" r="7" fill="#f9cfda"/></g><circle cx="17" cy="30" r="4" fill="#d3ab63"/></svg>
         <svg class="paper-flower br" viewBox="0 0 48 48" aria-hidden="true"><g fill="#f4a9bf"><circle cx="16" cy="30" r="10"/><circle cx="30" cy="36" r="7" fill="#f9cfda"/></g><circle cx="17" cy="30" r="4" fill="#d3ab63"/></svg>
         <div class="scroll-inner">
-          <div class="mini-mono">Aa</div>
+          <div class="mini-mono">Mp</div>
           <p class="fri">Sunday</p>
           <p class="day">28</p>
           <p class="month">February</p>
@@ -1611,7 +1611,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
   </section>
 
   <!-- ================= WEDDING FESTIVITIES ================= -->
-  <section class="reveal">
+  <section class="reveal" id="festivitiesSection">
     <svg class="floral tl" viewBox="0 0 96 96" aria-hidden="true"><g fill="#f4a9bf"><circle cx="18" cy="20" r="10"/><circle cx="38" cy="12" r="7" fill="#f9cfda"/><circle cx="11" cy="40" r="7" fill="#f9cfda"/></g><circle cx="19" cy="21" r="4.5" fill="#d3ab63"/><g fill="#aecfa1"><ellipse cx="46" cy="28" rx="11" ry="4.5" transform="rotate(35 46 28)"/></g></svg>
     <svg class="floral tr" viewBox="0 0 96 96" aria-hidden="true"><g fill="#f4a9bf"><circle cx="18" cy="20" r="10"/><circle cx="38" cy="12" r="7" fill="#f9cfda"/><circle cx="11" cy="40" r="7" fill="#f9cfda"/></g><circle cx="19" cy="21" r="4.5" fill="#d3ab63"/><g fill="#aecfa1"><ellipse cx="46" cy="28" rx="11" ry="4.5" transform="rotate(35 46 28)"/></g></svg>
 
@@ -1620,9 +1620,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
 
     <div class="carousel" data-carousel data-start="0">
       <button type="button" class="car-arrow" data-dir="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="car-arrow" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="car-arrow" data-dir="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="car-arrow" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="car-arrow" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="track" tabindex="0" aria-label="Wedding functions carousel">
 
         <article class="fest-card">
@@ -1692,7 +1690,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
   </section>
 
   <!-- ================= OUR STORY ================= -->
-  <section class="reveal">
+  <section class="reveal" id="storySection">
     <p class="eyebrow">Moments</p>
     <h2>Our Story</h2>
 
@@ -1710,7 +1708,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
   </section>
 
   <!-- ================= GRAND RECEPTION ================= -->
-  <section class="reveal" style="padding-top:14px">
+  <section class="reveal" id="receptionSection" style="padding-top:14px">
     <div class="reception-card">
       <span class="sparkle" style="top:15px;left:20px">✦</span>
       <span class="sparkle" style="top:30px;right:24px;animation-delay:.7s">✦</span>
@@ -1734,7 +1732,7 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
   </section>
 
   <!-- ================= HOW TO REACH ================= -->
-  <section class="reveal">
+  <section class="reveal" id="venueSection">
     <p class="eyebrow">Location</p>
     <h2>How to Reach</h2>
 
@@ -1768,10 +1766,10 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
   </section>
 
   <!-- ================= RSVP ================= -->
-  <section class="reveal" style="padding-bottom:20px">
+  <section class="reveal" id="rsvpSection" style="padding-bottom:20px">
     <p class="eyebrow">Kindly Respond</p>
     <h2>Please Respond</h2>
-    <p style="text-align:center;font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:8px">Please respond by 20 February 2027</p>
+    <p id="rsvpDeadline" style="text-align:center;font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:8px">Please respond by 20 February 2027</p>
 
     <form class="rsvp-form" id="rsvpForm" novalidate>
       <div id="rsvpFields">
@@ -1822,12 +1820,14 @@ html.lang-gu :is(.eyebrow,.parent-lab,.dc-lab,.field label,.btn,.btn-open,.pill,
     </div>
     <p class="hash">#MilanWedsPurvisha</p>
     <p class="close-line">With love, the Savani &amp; Murja families</p>
-    <p class="tiny">28 · 02 · 2027 — Surat</p>
+    <p class="tiny">28 · 02 · 2027 — Surat · <a href="admin.html" style="color:inherit;text-decoration:none;opacity:.75">Admin</a></p>
   </footer>
 
 </main>
 
+<script src="content-defaults.js"></script>
 <script>
+;(async()=>{
 /* ============================================================
    EDIT ME — one place to make this invite yours:
    names / countdown date / venue / maps link / WhatsApp RSVP.
@@ -1842,14 +1842,201 @@ const CONFIG = {
   receptionLocation: "Sheesh Mahal, Raj Vilas Palace, Surat",
   venue: "Raj Vilas Palace, Surat, Gujarat",
   addressText: "Raj Vilas Palace, Surat, Gujarat",
+  mapsSearchUrl: "https://www.google.com/maps/search/?api=1&query=Raj+Vilas+Palace+Surat+Gujarat",
+  mapsDirUrl: "https://www.google.com/maps/dir/?api=1&destination=Raj+Vilas+Palace+Surat+Gujarat",
   // Family WhatsApp number (digits incl. country code) enables the
   // "Send on WhatsApp" RSVP button. Leave "" to hide it.
   whatsappNumber: ""
 };
+window.CONFIG = CONFIG;
+
+/* ===== Admin content (Neon) =====
+   Loads the live content edited in /admin.html from GET /api/content.
+   Falls back silently to the built-in defaults above when the API is
+   unreachable (opening the file directly, static-only hosting, ...). */
+function __clone(o){ return JSON.parse(JSON.stringify(o)); }
+function __merge(base, over){
+  if(!over || typeof over !== "object") return base;
+  const out = Array.isArray(base) ? [...base] : {...base};
+  for(const key of Object.keys(base)){
+    if(!(key in over)) continue;
+    const b = base[key], o = over[key];
+    if(Array.isArray(b)){ if(Array.isArray(o)) out[key] = o; }
+    else if(b && typeof b === "object"){ out[key] = (o && typeof o === "object") ? __merge(b, o) : b; }
+    else if(o !== undefined && o !== null && typeof o === typeof b){ out[key] = o; }
+  }
+  return out;
+}
+function __esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function __escAttr(s){ return String(s == null ? "" : s).replace(/"/g, "&quot;"); }
+
+const EVENT_ICONS = {
+  mata: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="7" r="6" fill="#8a5a33"/><ellipse cx="21" cy="12" rx="8" ry="3.4" fill="#5da75d" transform="rotate(-32 21 12)"/><ellipse cx="43" cy="12" rx="8" ry="3.4" fill="#5da75d" transform="rotate(32 43 12)"/><path d="M32 12c2.4 4 6.2 6.2 10.6 7.2L40.4 26c5 3 7.8 7 7.8 12.2C48.2 47.4 41 54 32 54s-16.2-6.6-16.2-15.8c0-5.2 2.8-9.2 7.8-12.2l-2.2-6.8C25.8 18.2 29.6 16 32 12z" fill="#e08a2e"/><path d="M21 34c4 3 18 3 22 0" stroke="#b45f16" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  haldi: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="21" fill="#ffcf3d" stroke="#e8a91c" stroke-width="2"/><circle cx="24" cy="30" r="3.2" fill="#c77414"/><circle cx="40" cy="30" r="3.2" fill="#c77414"/><path d="M22 40c3 6 17 6 20 0" stroke="#c77414" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M32 13c-3-4-3-7 0-10M32 13c3-4 3-7 0-10" stroke="#e8a91c" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+  mehendi: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="4" width="16" height="9" rx="4" fill="#7c1230"/><path d="M32 12L47 50c.8 2.4-1.2 5-4 5H21c-2.8 0-4.8-2.6-4-5L32 12z" fill="#2e7d46"/><path d="M26 34c4-5 8-5 12 0M24 44c5-6 11-6 16 0" stroke="#cdeecd" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="32" cy="28" r="2.4" fill="#cdeecd"/></svg>',
+  sangeet: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="24" width="38" height="25" rx="7" fill="#9333ea"/><ellipse cx="32" cy="24" rx="19" ry="6" fill="#ec4899"/><path d="M19 28l6 12 6-12 6 12 6-12" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M20 14l8 9M44 14l-8 9" stroke="#b98a3e" stroke-width="3" stroke-linecap="round"/></svg>',
+  ghat: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c2 5 5 7 5 11a5 5 0 0 1-10 0c0-4 3-6 5-11z" fill="#ffb52e"/><path d="M16 12c1 5 4 7 4 11a4 4 0 0 1-8 0c0-4 3-6 4-11zM48 12c1 5 4 7 4 11a4 4 0 0 1-8 0c0-4 3-6 4-11z" fill="#ff8a3d"/><path d="M20 28h24c4 6 6 10 6 15 0 8-8 14-18 14S14 51 14 43c0-5 2-9 6-15z" fill="#e2543e"/><rect x="26" y="24" width="12" height="5" rx="2.5" fill="#b98a3e"/></svg>',
+  baraat: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="26" y="6" width="3.4" height="52" rx="1.7" fill="#8a5a33"/><path d="M29.4 7l20 7-20 7z" fill="#ff8a3d"/><rect x="10" y="38" width="26" height="18" rx="5" fill="#b98a3e"/><path d="M15 41l5 9 5-9 5 9" stroke="#fff3e0" stroke-width="2.2" fill="none"/></svg>'
+};
+
+async function loadSiteContent(){
+  let remote = null;
+  try{
+    const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(()=>ctrl.abort(), 2000) : null;
+    const r = await fetch("/api/content", { signal: ctrl ? ctrl.signal : undefined, headers: { "Accept": "application/json" } });
+    if(timer) clearTimeout(timer);
+    if(r.ok){ const j = await r.json(); remote = j.content || j; }
+  }catch(e){ /* offline / file:// / static host: defaults below apply */ }
+
+  const base = window.DEFAULT_CONTENT ? __clone(window.DEFAULT_CONTENT) : null;
+  if(!base && !remote) return;                 // keep HTML + CONFIG literals as-is
+  const SITE = base ? __merge(base, remote) : remote;
+  if(!SITE) return;
+  window.SITE_CONTENT = SITE;
+
+  /* sync the flat CONFIG the rest of this script (and enhance.js) reads */
+  const c = SITE.couple || {}, w = SITE.wedding || {}, rc = SITE.reception || {},
+        v = SITE.venue || {}, rsvp = SITE.rsvp || {};
+  if(c.groom) CONFIG.groom = c.groom;
+  if(c.bride) CONFIG.bride = c.bride;
+  if(w.weddingISO) CONFIG.weddingISO = w.weddingISO;
+  if(w.calStartISO) CONFIG.calStartISO = w.calStartISO;
+  if(w.calEndISO) CONFIG.calEndISO = w.calEndISO;
+  if(rc.startISO) CONFIG.receptionStartISO = rc.startISO;
+  if(rc.endISO) CONFIG.receptionEndISO = rc.endISO;
+  if(rc.location) CONFIG.receptionLocation = rc.location;
+  if(v.address){ CONFIG.venue = v.address; CONFIG.addressText = v.address; }
+  if(v.mapsSearchUrl) CONFIG.mapsSearchUrl = v.mapsSearchUrl;
+  if(v.mapsDirUrl) CONFIG.mapsDirUrl = v.mapsDirUrl;
+  CONFIG.whatsappNumber = rsvp.whatsappNumber || "";
+  window.__siteNames = { groom: CONFIG.groom, bride: CONFIG.bride,
+    groomGu: c.groomGu || "મિલન", brideGu: c.brideGu || "પૂર્વિશા" };
+
+  try{ applySiteContent(SITE); }catch(e){ /* defaults in markup remain */ }
+
+  /* Re-collect i18n strings (they may be admin-edited) and re-apply the
+     saved language — the i18n script runs while this fetch is in flight. */
+  try{
+    if(window.__recollectI18n) window.__recollectI18n();
+    if(window.__applyLang) window.__applyLang(window.__initialLang || "en");
+  }catch(e){}
+}
+
+function applySiteContent(SITE){
+  const c = SITE.couple || {}, w = SITE.wedding || {}, rc = SITE.reception || {},
+        v = SITE.venue || {}, rsvp = SITE.rsvp || {}, settings = SITE.settings || {};
+  const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
+  const gInit = (c.groom || "M").charAt(0), bInit = (c.bride || "P").charAt(0);
+
+  /* cover */
+  const bNames = qa("#cover .b-name");
+  if(bNames[0]) bNames[0].textContent = c.groom || "";
+  if(bNames[1]) bNames[1].textContent = c.bride || "";
+  const mLetters = qa("#cover .mono-letters .ma");
+  if(mLetters[0]) mLetters[0].textContent = gInit;
+  if(mLetters[1]) mLetters[1].textContent = bInit;
+  const bookDate = q(".book-date");
+  if(bookDate) bookDate.innerHTML = __esc(w.day) + " · " + __esc(w.monthNum) + " · " + __esc(w.year) +
+    '<span class="sep">|</span>' + __esc(w.city || "");
+
+  /* hero */
+  const cap = q(".hero-monogram__cap"); if(cap) cap.textContent = gInit;
+  const low = q(".hero-monogram__low"); if(low) low.textContent = bInit.toLowerCase();
+  const pNames = qa(".parent-names");
+  if(pNames[0]) pNames[0].textContent = (c.groomFather || "") + " & " + (c.groomMother || "");
+  if(pNames[1]) pNames[1].textContent = (c.brideFather || "") + " & " + (c.brideMother || "");
+
+  /* save-the-date scroll */
+  const mini = q(".scroll-inner .mini-mono"); if(mini) mini.textContent = gInit + bInit.toLowerCase();
+  const fri = q(".scroll-inner .fri"); if(fri) fri.textContent = w.weekday || "";
+  const day = q(".scroll-inner .day"); if(day) day.textContent = w.day || "";
+  const mon = q(".scroll-inner .month"); if(mon) mon.textContent = w.month || "";
+  const yr = q(".scroll-inner .year"); if(yr) yr.textContent = w.year || "";
+  const ph = q(".scroll-inner .pheras");
+  if(ph) ph.innerHTML = "<b>" + __esc(w.pherasLabel || "") + "</b> · " + __esc(v.name || "");
+  const countSee = q(".count-see");
+  if(countSee) countSee.textContent = "See you on " + (w.weekday || "") + ", " + (w.displayDate || "");
+
+  /* festivities (rebuilt before the carousel init below binds to them) */
+  const festTrack = q("#festivitiesSection .track");
+  if(festTrack && Array.isArray(SITE.events) && SITE.events.length){
+    festTrack.innerHTML = SITE.events.map(ev => {
+      const icon = EVENT_ICONS[ev.icon] || EVENT_ICONS.mata;
+      return '<article class="fest-card">' +
+        '<div class="bokeh" style="background:' + __escAttr(ev.gradient || "") + '"></div>' +
+        '<div class="icon-badge">' + icon + '</div>' +
+        '<div class="fbody"><p class="when">' + __esc(ev.when) + '</p><h3>' + __esc(ev.name) + '</h3>' +
+        '<p class="where">' + __esc(ev.where) + '</p>' +
+        '<div class="dresscode"><span class="swatch" style="background:' + __escAttr(ev.swatch || "") + '"></span>' +
+        '<span><span class="dc-lab">' + __esc(ev.dressLabel || "Dress Code") + '</span><br><span class="dc-val">' + __esc(ev.dressValue) + '</span></span></div></div></article>';
+    }).join("");
+  }
+
+  /* our story */
+  const storyTrack = q("#storySection .track");
+  if(storyTrack && Array.isArray(SITE.story) && SITE.story.length){
+    storyTrack.innerHTML = SITE.story.map(s =>
+      '<article class="story-card"><img src="' + __escAttr(s.src) + '" alt="' + __esc(s.caption) +
+      '" loading="lazy" onerror="this.remove()"><span class="cap">' + __esc(s.caption) + "</span></article>"
+    ).join("");
+  }
+
+  /* reception */
+  const rcDate = q(".rc-date"); if(rcDate) rcDate.textContent = rc.dateLabel || "";
+  const rcLine = q(".rc-line");
+  if(rcLine) rcLine.innerHTML = __esc(rc.line1 || "") + "<br>" + __esc(rc.line2 || "");
+  const pill = q(".reception-card .pill");
+  if(pill) pill.textContent = "Dress Code: " + (rc.dressCode || "");
+
+  /* venue + maps */
+  const vName = q(".venue-name"); if(vName) vName.textContent = v.name || "";
+  const vAddr = q(".venue-addr"); if(vAddr) vAddr.textContent = v.address || "";
+  const mapCard = q(".map-card"); if(mapCard && v.mapsSearchUrl) mapCard.href = v.mapsSearchUrl;
+  const dirLink = q('a[href*="maps/dir"]'); if(dirLink && v.mapsDirUrl) dirLink.href = v.mapsDirUrl;
+
+  /* RSVP deadline */
+  const dl = q("#rsvpDeadline"); if(dl) dl.textContent = rsvp.deadlineLabel || "";
+
+  /* footer (keep the Admin link node intact) */
+  const hash = q("footer .hash"); if(hash) hash.textContent = c.hashtag || "";
+  const close = q("footer .close-line"); if(close) close.textContent = c.closingLine || "";
+  const tiny = q("footer .tiny");
+  if(tiny && tiny.firstChild) tiny.firstChild.nodeValue = (w.day||"") + " · " + (w.monthNum||"") + " · " + (w.year||"") + " — " + (w.city||"") + " ";
+
+  /* title + meta */
+  document.title = (c.groom||"") + " Weds " + (c.bride||"") + " — " + (w.displayDate||"");
+  window.__siteTitle = {
+    en: document.title,
+    gu: (c.groomGu||c.groom||"") + " વેડ્સ " + (c.brideGu||c.bride||"") + " — " + (w.displayDate||"")
+  };
+  const meta = q('meta[name="description"]');
+  if(meta) meta.content = "Together with their families, " + (c.groom||"") + " & " + (c.bride||"") +
+    " request the pleasure of your company at their wedding — " + (w.weekday||"") + ", " + (w.displayDate||"") + ", " + (v.address||"") + ".";
+
+  /* theme tokens (CSS vars; hardcoded hexes elsewhere are unaffected) */
+  const theme = settings.theme || {};
+  const rootStyle = document.documentElement.style;
+  [["--burgundy", theme.burgundy], ["--gold", theme.gold], ["--blush", theme.blush], ["--ivory", theme.ivory]]
+    .forEach(([prop, val]) => { if(typeof val === "string" && /^#[0-9a-fA-F]{3,8}$/.test(val)) rootStyle.setProperty(prop, val); });
+
+  /* section visibility */
+  const show = settings.show || {};
+  [["festivities", "festivitiesSection"], ["story", "storySection"], ["reception", "receptionSection"],
+   ["venue", "venueSection"], ["rsvp", "rsvpSection"]]
+    .forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if(el && key in show) el.style.display = show[key] ? "" : "none";
+    });
+}
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Load admin-edited content from Neon (falls back to defaults) before
+   countdown / carousels / RSVP initialise from CONFIG and the DOM. */
+await loadSiteContent().catch(()=>{});
 
 /* ---------- toast ---------- */
 let toastTimer;
@@ -1877,7 +2064,7 @@ async function openInvite(){
   $("#cover").classList.add("open");
   document.body.classList.add("opened");
   window.scrollTo({top:0});
-  startMusic();
+  if(!window.SITE_CONTENT || !window.SITE_CONTENT.settings || window.SITE_CONTENT.settings.autoplayMusic !== false) startMusic();
   await new Promise(r=>setTimeout(r, reducedMotion ? 0 : 980));
   await typeText($("#nameGroom"), CONFIG.groom, 110);
   const amp = $("#ampMain"); amp.style.opacity = ""; amp.classList.add("rise");
@@ -2041,7 +2228,7 @@ $("#copyAddrBtn").addEventListener("click", async ()=>{
 /* ---------- RSVP ---------- */
 const form = $("#rsvpForm");
 function rsvpMessage(data){
-  return `RSVP — ${CONFIG.groom} weds ${CONFIG.bride} (12 Feb 2027)\nName: ${data.name}\nResponse: ${data.attend}\nGuests: ${data.guests}${data.phone?`\nPhone: ${data.phone}`:""}${data.message?`\nMessage: ${data.message}`:""}`;
+  return `RSVP — ${CONFIG.groom} weds ${CONFIG.bride} (${(window.SITE_CONTENT && window.SITE_CONTENT.wedding && window.SITE_CONTENT.wedding.displayDate) || "28 February 2027"})\nName: ${data.name}\nResponse: ${data.attend}\nGuests: ${data.guests}${data.phone?`\nPhone: ${data.phone}`:""}${data.message?`\nMessage: ${data.message}`:""}`;
 }
 if(CONFIG.whatsappNumber){
   const wa = $("#waBtn"); wa.style.display = "inline-flex";
@@ -2090,6 +2277,13 @@ form.addEventListener("submit", e=>{
   setLoading(true);
   setTimeout(()=>{
     try{ localStorage.setItem("aarav_rsvp", JSON.stringify(data)); }catch{}
+    /* also store server-side in Neon (admin panel lists these) */
+    try{
+      if(!window.SITE_CONTENT || !window.SITE_CONTENT.rsvp || window.SITE_CONTENT.rsvp.storeServerSide !== false){
+        fetch("/api/rsvps", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({...data, lang: window.__lang || "en"}) }).catch(()=>{});
+      }
+    }catch{}
     $("#rsvpFields").hidden = true;
     $("#rsvpSuccess").hidden = false;
     $("#successTitle").textContent = window.__lang==="gu" ? `આભાર, ${name.split(" ")[0]}!` : `Thank you, ${name.split(" ")[0]}!`;
@@ -2246,13 +2440,14 @@ $("#musicBtn").addEventListener("click", e=>{
   if(musicPlaying){ stopMusic(); toast(window.__lang==="gu" ? "સંગીત બંધ" : "Music paused"); }
   else{ startMusic(); toast(window.__lang==="gu" ? "સંગીત ચાલુ" : "Music on"); }
 });
+})().catch(()=>{});
 </script>
 <script>
 /* ---------- language toggle : English / ગુજરાતી ---------- */
 const I18N_DICT = {"Milan": "મિલન", "Purvisha": "પૂર્વિશા", "weds": "વિવાહ", "SURAT": "સુરત", "28 · 02 · 2027": "૨૮ · ૦૨ · ૨૦૨૭", "Tap to Open": "ખોલવા માટે ટેપ કરો", "You are invited": "તમે આમંત્રિત છો", "TOGETHER WITH THEIR FAMILIES": "તેમના પરિવારો સાથે મળીને", "SCROLL": "સ્ક્રોલ કરો", "Son of": "પુત્ર", "Mr. Mukesh Savani & Mrs. Manula Savani": "શ્રી મુકેશ સવાણી અને શ્રીમતી મનુલા સવાણી", "Daughter of": "પુત્રી", "Mr. Vikram Murja & Mrs. Kavita Murja": "શ્રી વિક્રમ મુરજા અને શ્રીમતી કવિતા મુરજા", "request the pleasure of your": "તમારી ઉપસ્થિતિ માટે આમંત્રણ છે", "company at their wedding": "તેમના લગ્નમાં પધારશો", "Save the Date": "તારીખ સાચવો", "Pull to Reveal": "ખેંચીને જાહેર કરો", "Sunday": "રવિવાર", "28": "૨૮", "February": "ફેબ્રુઆરી", "2027": "૨૦૨૭", "Pheras at 10:30 pm": "ફેરા રાત્રે ૧૦:૩૦ વાગ્યે", "· Raj Vilas Palace": "· રાજ વિલાસ પેલેસ", "— Pull the tassel down —": "— ટેસલ નીચે ખેંચો —", "See you on Sunday, 28 February 2027": "રવિવાર, ૨૮ ફેબ્રુઆરી ૨૦૨૭ ના રોજ મળીશું", "Days": "દિવસો", "Hrs": "કલાક", "Min": "મિનિટ", "Sec": "સેકન્ડ", "Add to Calendar": "કેલેન્ડરમાં ઉમેરો", "Swipe through the celebrations": "દરેક ઉજવણી જુઓ", "Wedding Festivities": "લગ્નની ઉજવણીઓ", "Mata Pujan": "માતા પૂજન", "Fri · 26 Feb · 10:00 AM": "શુક્ર · ૨૬ ફેબ્રુ · સવારે ૧૦:૦૦", "Savani Residence, Malviya": "સવાણી નિવાસ, માલવીયા", "Nagar": "નગર", "Traditional wear": "પરંપરાગત પોશાક", "Haldi": "હળદી", "Fri · 26 Feb · 3:00 PM": "શુક્ર · ૨૬ ફેબ્રુ · બપોરે ૩:૦૦", "Garden Lawns, Raj Vilas Palace": "ગાર્ડન લૉન્સ, રાજ વિલાસ પેલેસ", "Wear yellow": "પીળો રંગ પહેરો", "Mehendi": "મહેંદી", "Sat · 27 Feb · 12:00 Noon": "શનિ · ૨૭ ફેબ્રુ · બપોરે ૧૨:૦૦", "The Courtyard, Raj Vilas Palace": "ધ કોર્ટયાર્ડ, રાજ વિલાસ પેલેસ", "Wear green": "લીલો રંગ પહેરો", "Sangeet": "સંગીત", "Sat · 27 Feb · 7:30 PM": "શનિ · ૨૭ ફેબ્રુ · સાંજે ૭:૩૦", "Darbar Hall, Raj Vilas Palace": "દરબાર હોલ, રાજ વિલાસ પેલેસ", "Indo-western · purple & pink": "ઇન્ડો-વેસ્ટર્ન · જાંબલી અને ગુલાબી", "Ghat Sthapana": "ઘટ સ્થાપના", "Sun · 28 Feb · 9:00 AM": "રવિ · ૨૮ ફેબ્રુ · સવારે ૯:૦૦", "Mandir Courtyard, Raj Vilas": "મંદિર કોર્ટયાર્ડ, રાજ વિલાસ", "Palace": "પેલેસ", "Orange & saffron": "કેસરી અને ભગવો", "Baraat & Pheras": "બારાત અને ફેરા", "Sun · 28 Feb · 7:00 PM": "રવિ · ૨૮ ફેબ્રુ · સાંજે ૭:૦૦", "Raj Vilas Palace · Pheras 10:30 PM": "રાજ વિલાસ પેલેસ · ફેરા રાત્રે ૧૦:૩૦", "Festive red & gold": "ઉત્સવનો લાલ અને સોનેરી", "Dress Code": "ડ્રેસ કોડ", "Swipe to see every function": "દરેક ઉજવણી જોવા સ્વાઇપ કરો", "Moments": "યાદગાર પળો", "Our Story": "અમારી કહાની", "Two rings, one promise": "બે વીંટી, એક વચન", "By the sea": "દરિયા કિનારે", "Racing up together": "સાથે દોડીને ઉપર", "Reaching for you": "તમારા સુધી પહોંચવું", "Our quiet corner": "અમારો શાંત ખૂણો", "Swipe to see more": "વધુ જોવા સ્વાઇપ કરો", "You are invited to the": "આપને આમંત્રણ છે", "Grand Reception": "ભવ્ય રિસેપ્શન", "Monday, 1 March 2027": "સોમવાર, ૧ માર્ચ ૨૦૨૭", "8:00 pm onwards · Dinner & dance": "સાંજે ૮:૦૦ વાગ્યાથી · ભોજન અને નૃત્ય", "Sheesh Mahal, Raj Vilas Palace": "શીશ મહેલ, રાજ વિલાસ પેલેસ", "Dress Code: Black Tie & Sarees": "ડ્રેસ કોડ: બ્લેક ટાઈ અને સાડીઓ", "Add Reception to Calendar": "રિસેપ્શન કેલેન્ડરમાં ઉમેરો", "Location": "સ્થળ", "How to Reach": "કેવી રીતે પહોંચવું", "Raj Vilas Palace": "રાજ વિલાસ પેલેસ", "Raj Vilas Palace, Surat, Gujarat": "રાજ વિલાસ પેલેસ, સુરત, ગુજરાત", "Get Directions": "દિશા મેળવો", "Tap to open in Maps": "નકશામાં ખોલવા ટેપ કરો", "Copy Address": "સરનામું કોપી કરો", "Kindly Respond": "કૃપા કરીને જવાબ આપો", "Please Respond": "કૃપા કરીને જવાબ આપો", "Please respond by 20 February 2027": "કૃપા કરીને ૨૦ ફેબ્રુઆરી ૨૦૨૭ સુધીમાં જવાબ આપો", "Your name *": "તમારું નામ *", "Phone (optional)": "ફોન નંબર (વૈકલ્પિક)", "Will you attend?": "શું તમે હાજર રહેશો?", "Joyfully Accepts": "ખુશીથી હાજર રહીશ", "Regretfully Declines": "દિલગીર છું, નહીં આવી શકું", "Number of guests": "મહેમાનોની સંખ્યા", "Just me": "માત્ર હું", "2 guests": "૨ મહેમાન", "3 guests": "૩ મહેમાન", "4 guests": "૪ મહેમાન", "5 guests": "૫ મહેમાન", "6 guests": "૬ મહેમાન", "Message for the couple (optional)": "યુગલ માટે સંદેશ (વૈકલ્પિક)", "Send RSVP": "RSVP મોકલો", "Send on WhatsApp instead": "તેના બદલે WhatsApp પર મોકલો", "Edit response": "જવાબ બદલો", "Thank you!": "આભાર!", "With love, the Savani & Murja families": "પ્રેમ સાથે, સવાણી અને મુરજા પરિવારો", "28 · 02 · 2027 — Surat": "૨૮ · ૦૨ · ૨૦૨૭ — સુરત"};
 const I18N_PH = {"e.g. Priya Kapoor": "દા.ત. પ્રિયા કપૂર", "Song requests, dietary notes, blessings…": "ગીતોની વિનંતીઓ, આહારની નોંધ, આશીર્વાદ…"};
 const textRecords = [];
-(function collectI18n(){
+function collectI18n(){
   const roots = [document.querySelector('#cover'), document.querySelector('.invite')].filter(Boolean);
   roots.forEach(root=>{
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -2263,7 +2458,11 @@ const textRecords = [];
     });
     let node; while((node = walker.nextNode())) textRecords.push({node: node, en: node.nodeValue.trim()});
   });
-})();
+}
+/* Called by the main script after admin content (Neon) is applied, so
+   edited English strings are collected before language is re-applied. */
+window.__recollectI18n = function(){ textRecords.length = 0; collectI18n(); };
+collectI18n();
 function applyLang(l){
   window.__lang = l;
   document.documentElement.lang = l;
@@ -2278,12 +2477,14 @@ function applyLang(l){
     const en = el.getAttribute('data-en-ph');
     if(I18N_PH[en]) el.placeholder = (l === 'gu' ? I18N_PH[en] : en);
   });
-  CONFIG.groom = l === 'gu' ? 'મિલન' : 'Milan';
-  CONFIG.bride = l === 'gu' ? 'પૂર્વિશા' : 'Purvisha';
+  const __names = window.__siteNames || { groom: 'Milan', bride: 'Purvisha', groomGu: 'મિલન', brideGu: 'પૂર્વિશા' };
+  CONFIG.groom = l === 'gu' ? __names.groomGu : __names.groom;
+  CONFIG.bride = l === 'gu' ? __names.brideGu : __names.bride;
   const gEl = document.querySelector('#nameGroom'), bEl = document.querySelector('#nameBride');
   if(gEl && gEl.textContent) gEl.textContent = CONFIG.groom;
   if(bEl && bEl.textContent) bEl.textContent = CONFIG.bride;
-  document.title = l === 'gu' ? 'મિલન વેડ્સ પૂર્વિશા — ૨૮ ફેબ્રુઆરી ૨૦૨૭' : 'Milan Weds Purvisha — 28 February 2027';
+  document.title = (window.__siteTitle && window.__siteTitle[l]) ||
+    (l === 'gu' ? 'મિલન વેડ્સ પૂર્વિશા — ૨૮ ફેબ્રુઆરી ૨૦૨૭' : 'Milan Weds Purvisha — 28 February 2027');
   const mb = document.querySelector('#musicBtn');
   if(mb) mb.setAttribute('aria-label', l === 'gu' ? 'સંગીત ચાલુ/બંધ કરો' : 'Toggle music');
   const ph = document.querySelector('#pullHandle');
@@ -2312,7 +2513,9 @@ document.querySelectorAll('.lang-toggle button').forEach(btn=>{
 });
 let savedLang = 'en';
 try{ savedLang = localStorage.getItem('invite-lang') || 'en'; }catch(e){}
-applyLang(savedLang === 'gu' ? 'gu' : 'en');
+window.__initialLang = savedLang === 'gu' ? 'gu' : 'en';
+window.__applyLang = applyLang;
+applyLang(window.__initialLang);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="hero-animations.js" defer></script>

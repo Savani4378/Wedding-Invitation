@@ -1,0 +1,12 @@
+{
+  "name": "milan-weds-purvisha-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive wedding invitation with Neon-backed admin panel (Vercel serverless API in api/).",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}

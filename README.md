@@ -1,4 +1,4 @@
-# Aarav ♥ Ananya — Interactive Wedding Invitation Website
+# Milan ♥ Purvisha — Interactive Wedding Invitation Website
 
 A faithful recreation of the digital wedding invite demonstrated in the
 Instagram reel by **Vipul Maran (@aikathekedaar)**,
@@ -93,7 +93,11 @@ Google Fonts and optional Unsplash photos:
 
 ### Make it yours in one place
 
-Open `index.html` and edit the `CONFIG` block at the top of the `<script>`:
+**Easiest: use the admin panel** — open `/admin.html` on the deployed site and
+edit everything (names, dates, events, photos, colours, sections) with a live
+preview. See [Admin panel (Neon)](#admin-panel-neon) below.
+
+Or edit `index.html` directly — the `CONFIG` block at the top of the `<script>`:
 
 - `groom` / `bride`, `weddingISO` (drives the countdown), `venue`, `addressText`
 - `mapsDirURL` — your Google Maps directions link
@@ -119,8 +123,62 @@ the folder on any static host (Netlify Drop, Vercel, GitHub Pages, Cloudflare
 Pages) and send guests the link — it even works offline once loaded, except
 maps/photos.
 
+## Admin panel (Neon)
+
+`/admin.html` is a password-gated control panel for the whole invitation.
+Edits are stored in **Neon** (serverless Postgres) and the live site loads
+them on every visit:
+
+```
+admin.html ──PUT /api/content (x-admin-password)──▶ api/content.js ──▶ Neon (site_content JSONB)
+index.html ──GET /api/content─────────────────────▶ api/content.js ──▶ Neon
+guest RSVP ──POST /api/rsvps──────────────────────▶ api/rsvps.js ────▶ Neon (rsvps table)
+admin.html ──GET  /api/rsvps (admin)──────────────▶ Guest RSVPs tab (list + CSV export)
+```
+
+- **Editable:** couple & family names (English + Gujarati), wedding/reception
+  dates & ISO datetimes, every event card (add/remove/reorder, dress codes,
+  colours, icons), story photos (URL or upload), venue & exact Maps links,
+  RSVP deadline + WhatsApp number, theme colours, music autoplay, and
+  show/hide per section — with a live preview iframe.
+- **Separation of secrets:** `DATABASE_URL` and `ADMIN_PASSWORD` exist only
+  as server environment variables (`api/` functions). They are never in
+  browser code. If `ADMIN_PASSWORD` is unset, admin writes are refused (503).
+- **Fallbacks:** if the API/Neon is unreachable (e.g. opening `index.html`
+  as a file, or static-only hosting like GitHub Pages), the site silently
+  uses the built-in defaults from `content-defaults.js` — the invitation
+  never blanks. The admin panel likewise opens offline with an Export JSON
+  backup option (see `.env.example`).
+
+### Setup (one time)
+
+1. Create a free project at [neon.tech](https://neon.tech) and copy its
+   **connection string** (Postgres URI with `?sslmode=require`).
+2. Deploy this folder to **Vercel** (a static host without serverless
+   functions won't run `api/`). Vercel installs `@neondatabase/serverless`
+   from `package.json` and creates the functions automatically.
+3. In Vercel → Project Settings → Environment Variables, add:
+   - `DATABASE_URL` = your Neon connection string
+   - `ADMIN_PASSWORD` = a long, unique password (this unlocks `/admin.html`)
+4. Redeploy, open `/admin.html`, log in, edit, and press **Save changes**.
+   Tables (`site_content`, `rsvps` — see `sql/schema.sql`) are created
+   automatically on first use; no manual SQL step is required.
+
+### API endpoints
+
+| Endpoint | Auth | Description |
+|---|---|---|
+| `GET /api/content` | public | Live site content (JSON) or factory defaults |
+| `PUT /api/content` | admin | Save edited content `{ "content": { … } }` |
+| `POST /api/rsvps` | public | Store a guest RSVP |
+| `GET /api/rsvps` | admin | List RSVPs (for the panel) |
+| `DELETE /api/rsvps?id=…` | admin | Delete one RSVP |
+
+Local development: `npm install` then `npx vercel dev` (serves the site and
+`api/` together), with `DATABASE_URL`/`ADMIN_PASSWORD` in `.env.local`
+(copy `.env.example`).
+
 ---
 
-Recreated from the reel for learning/personal use. Couple details are the
-demo details visible in the reel; replace the `CONFIG` and photos with your
-own before sending it out.
+Recreated from the reel for learning/personal use, then customised for
+Milan & Purvisha (Surat, 28 Feb 2027) with a Neon-backed admin panel.
